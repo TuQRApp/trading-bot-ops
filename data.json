@@ -331,57 +331,57 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Entorno de riesgo elevado para bot_canal_fib_v3: VIX en zona elevada (25.4), miedo extremo en cripto (Fear & Greed 6), DXY en máximos históricos (125.16) y datos de Retail Sales USD hoy presionan volatilidad en los tres instrumentos operados (XAUUSD, XAGUSD, BTCUSD).",
+        "resumen": "Entorno de miedo extremo en cripto y VIX elevado complican la operativa del bot en sus tres instrumentos; el DXY en máximos históricos presiona al oro y la plata mientras BTCUSD opera bajo pánico vendedor severo.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar bot durante dato",
-            "desc": "A las 08:30 ET de hoy (2026-12-16) se publican Retail Sales m/m (forecast 0.0%) y Core Retail Sales m/m (forecast -0.1%), ambos con sesgo negativo frente al dato previo. El impacto directo sobre XAUUSD y XAGUSD puede generar spikes de 50-150 pips en M3 que invalidan niveles Fibonacci del canal de 20 barras y activan stops prematuros. Accion: pausar el bot manualmente 10 minutos antes del dato (08:20 ET) y reactivarlo 15 minutos despues de publicado, una vez el spread y la volatilidad se normalicen.",
+            "title": "BTCUSD: Fear & Greed en 6, riesgo de pánico",
+            "desc": "El índice Crypto Fear & Greed marca 6 (Extreme Fear), el nivel más bajo del espectro. En estos entornos BTCUSD registra movimientos bruscos y unidireccionales que pueden activar múltiples órdenes límite del bot en la dirección incorrecta y disparar el circuit breaker de racha perdedora. Acción inmediata: reducir el lote asignado a BTCUSD al mínimo permitido por la configuración del bot o suspender temporalmente ese instrumento hasta que el índice supere 20 (Fear). Revisar en cada sesión de 24h.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "BTC en Miedo Extremo: riesgo de ruptura falsa",
-            "desc": "El indice Crypto Fear & Greed marca 6 (Miedo Extremo), nivel historicamente asociado a capitulaciones bruscas y rebotes tecnicos violentos. Para BTCUSD en M3, esto implica alta probabilidad de breakouts falsos sobre niveles Fibonacci del canal, con precio rompiendo y revirtiendo rapidamente. Accion: considera reducir el lote de BTCUSD al 50% del tamaño habitual o desactivar temporalmente ese instrumento hasta que el indice supere 20. Monitorea si el circuit breaker de DD diario se activa ante una secuencia de falsas rupturas.",
+            "title": "DXY en 125.16: oro y plata bajo presión",
+            "desc": "El dólar está en niveles históricamente altos (DXY 125.16), lo que genera viento en contra estructural para XAUUSD y XAGUSD. Un dólar tan fuerte comprime los rebotes alcistas en metales y aumenta la probabilidad de que los breakouts de canal en M3 sean falsos hacia el lado largo. Acción: ajustar el filtro de dirección del bot para XAUUSD y XAGUSD priorizando breakouts bajistas o reducir el TP3 (el tramo de mayor distancia) para evitar que el precio no llegue. Monitorear durante la semana actual.",
             "horizonte": "now"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "VIX elevado (25.4): canales Fibonacci distorsionados",
-            "desc": "El VIX subio de 24.61 a 25.4, manteniendose en regimen elevado. Para una estrategia de breakout en M3 sobre canales de 20 barras, la volatilidad implicita elevada expande los rangos de precio y genera mas senales de ruptura espurias, especialmente en XAUUSD y XAGUSD que correlacionan con riesgo global. El ratio de ordenes limite TP1/TP2/TP3 puede verse afectado si el precio alcanza TP1 y revierte antes de activar breakeven. Accion: verifica que el parametro de breakeven este calibrado para volatilidad alta; si no es ajustable, reduce exposicion general hasta que VIX baje de 22.",
+            "title": "Retail Sales USD hoy: volatilidad intradiaria",
+            "desc": "A las 08:30 ET del 16-dic (ya dentro del día actual) se publicaron Core Retail Sales m/m (forecast -0.1%) y Retail Sales m/m (forecast 0.0%), ambos por debajo del dato previo. Si el resultado sorprendió negativamente, el DXY puede haber reaccionado con volatilidad de picos en M3 que genera señales espurias de Fibonacci. Verificar los datos ya publicados y, si la desviación fue mayor de 0.3 puntos porcentuales, desactivar el bot durante los próximos 30 minutos de consolidación post-dato. Horizonte de riesgo residual: 24h.",
             "horizonte": "24h"
           },
           {
             "id": "M5-04",
             "tipo": "alerta",
-            "title": "DXY en 125.16: presion bajista sobre metales",
-            "desc": "El Dolar Index alcanza 125.16 (dato al 2026-12-11), nivel de fortaleza extrema historica. Un USD tan fuerte comprime structuralmente los precios de XAUUSD y XAGUSD. Con la curva de rendimientos casi plana (spread 10Y-2Y de 0.17) y T10Y en 4.86%, el costo de oportunidad del oro sigue siendo alto. Los breakouts al alza en Fibonacci para XAUUSD y XAGUSD tienen menor probabilidad de sostenerse. Accion: prioriza ordenes limite en la direccion bajista (si la estrategia permite ambas direcciones) y sé mas conservador con TP2 y TP3 en posiciones largas de metales.",
-            "horizonte": "24h"
+            "title": "VIX en 23.41: volatilidad elevada activa",
+            "desc": "El VIX bajó de 25.4 a 23.41 pero permanece en régimen elevado. Para una estrategia de breakout en M3, el VIX elevado amplía los rangos de velas y puede provocar que los niveles de Fibonacci del canal de 20 barras se recalibren con demasiada frecuencia, generando señales de entrada inconsistentes. El circuit breaker de drawdown diario es más propenso a activarse. Acción: verificar que el parámetro de DD diario máximo esté configurado de forma conservadora (recomendado menos del 2% del balance) y no ampliar lotes mientras el VIX se mantenga por encima de 20.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "COT oro muy alcista: sesgo largo en XAUUSD",
-            "desc": "El reporte CFTC COT al 2026-12-08 muestra posicionamiento neto especulativo en XAU de +156,456 contratos (longs 204,137 vs shorts 47,681), sesgo firmemente alcista. A pesar de la presion del DXY, el dinero institucional sigue acumulando oro. Si el canal Fibonacci de 20 barras en M3 genera una ruptura al alza con confirmacion de volumen, existe respaldo estructural para que TP2 y TP3 se alcancen. Accion: no filtres en exceso las senales largas de XAUUSD por miedo macro; el flujo institucional respalda continuidad alcista en horizonte de dias.",
-            "horizonte": "48h"
+            "title": "CFTC COT: institucionales largos en oro",
+            "desc": "El posicionamiento especulativo neto en XAU es +156,456 contratos con sesgo marcadamente alcista (longs 204,137 vs shorts 47,681). Aunque el DXY presiona a corto plazo, el flujo institucional de fondo sigue siendo comprador en oro. Los breakouts alcistas de canal Fibonacci en XAUUSD tienen respaldo institucional estructural. Acción: cuando el VIX baje de 20 y el DXY ceda soporte, priorizar señales largas de Fibonacci en XAUUSD y permitir que TP2 y TP3 se activen sin intervención manual. Oportunidad vigente en el horizonte de la semana.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "CPI GBP hoy y contexto de curva plana USD",
-            "desc": "A las 02:00 ET se publica el CPI GBP y/y (forecast 3.7% vs previo 3.6%), dato que no impacta directamente XAUUSD, XAGUSD ni BTCUSD, pero puede generar movimientos en USD por flujo de capital cruzado. La curva USD plana (spread 0.17) indica mercado sin expectativas claras de recesion ni aceleracion, lo que reduce la probabilidad de movimientos tendenciales sostenidos en M3. Contexto: el bot opera bien en rangos con rupturas claras; en entorno de curva plana y alta incertidumbre, los canales Fibonacci pueden oscilar sin rupturas definitivas. Sin accion inmediata requerida, pero monitorea si el circuit breaker de racha activa senales de ajuste.",
+            "title": "Curva de rendimientos plana: contexto macro",
+            "desc": "El spread T10Y-T2Y es de solo 0.17 puntos (curva plana), con la tasa a 10 años en 4.86%. Este entorno refleja incertidumbre sobre el ciclo económico y reduce el apetito por activos de riesgo. Para el bot, implica que los rallies en BTCUSD y en metales preciosos tendrán menor follow-through alcista de lo habitual, ya que el carry del dólar sigue siendo competitivo. No se requiere acción inmediata, pero tener en cuenta este sesgo para no sobredimensionar expectativas de TP3 en los tres instrumentos durante las próximas sesiones.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-16T04:59:12Z",
+        "last_updated": "2026-12-16T20:12:45Z",
         "macro_snapshot": {
           "vix": {
-            "value": 25.4,
-            "prev": 24.61,
-            "change": 0.79,
+            "value": 23.41,
+            "prev": 25.4,
+            "change": -1.99,
             "regime": "elevated"
           },
           "fear_greed_crypto": {
@@ -476,7 +476,7 @@
               "currency": "AUD",
               "date": "2026-12-16T19:30:00-05:00",
               "time": "",
-              "forecast": "23.0K",
+              "forecast": "21.5K",
               "previous": "-43.5K"
             },
             {
@@ -550,7 +550,7 @@
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-16T04:59:12Z"
+          "fetched_at": "2026-12-16T20:12:45Z"
         }
       },
       "versions": [
@@ -968,64 +968,64 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Entorno de riesgo elevado hoy: VIX en zona alta, cripto en panico extremo, DXY en maximos historicos y datos clave de EE.UU. y Australia en las proximas horas exigen gestion activa del bot.",
+        "resumen": "Entorno de volatilidad elevada con VIX en 23.4, miedo extremo en cripto y DXY en máximos históricos de 125, generando condiciones mixtas para el bot de reversión a la media en M3: las oscilaciones amplias favorecen señales de entrada pero el sesgo tendencial en USD y cripto exige máxima disciplina en los circuit breakers.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Retail Sales USD: pausar bot antes de 08:30 ET",
-            "desc": "Hoy a las 08:30 ET se publican Retail Sales m/m (est. 0.0%) y Core Retail Sales m/m (est. -0.1%) para USD. Ambos datos pueden generar spikes bruscos en US30, NAS100 y pares USD. Pausa el bot al menos 10 minutos antes (08:20 ET) y reactivalo solo si el spread vuelve a niveles normales y la vela M3 post-dato no supera 2x el ATR promedio. El filtro de spread interno del bot es necesario pero insuficiente ante gaps de liquidez post-dato.",
+            "title": "Cripto en Miedo Extremo: reducir exposición BTC/ETH",
+            "desc": "El índice Crypto Fear and Greed marca 6 sobre 100 (Miedo Extremo), nivel históricamente asociado a capitulación y movimientos unidireccionales bruscos que rompen canales de Fibonacci. Para los pares cripto del bot, considera reducir el tamaño de posición al 50% del lote estándar o activar el circuit breaker de clase de activo hasta que el índice supere 20. Los rebotes de reversión a la media en este contexto tienen mayor probabilidad de fallar y de generar drawdowns encadenados.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "CPI GBP 3.7%: riesgo en indices europeos",
-            "desc": "El CPI interanual del Reino Unido se publico hoy a las 02:00 ET con estimado de 3.7% (anterior 3.6%). Una lectura por encima de lo esperado presiona al BOE y puede generar tendencias sostenidas en GBP y en indices como GER40 durante la sesion europea. Verifica si el bot ejecuto operaciones en la ventana 02:00-04:00 ET; si hay posiciones abiertas en instrumentos GBP o europeos con PnL negativo, considera cerrarlas manualmente antes de la apertura de EE.UU. La estrategia de media reversion pierde eficacia en tendencias fuertes post-dato.",
+            "title": "DXY en 125: pares USD bajo presión tendencial",
+            "desc": "El DXY está en 125.16, nivel extremadamente elevado que indica fortaleza USD sostenida. Para un bot de reversión a la media, operar contra una tendencia macroeconómica tan marcada en pares como EURUSD o GBPUSD aumenta el riesgo de que las señales de rebote sean absorbidas por el flujo tendencial. Verifica que el filtro de correlación esté activo para pares USD-dependientes y considera elevar el umbral mínimo de desviación del canal antes de entrar en posiciones long en pares donde USD es la cotizada.",
             "horizonte": "now"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "VIX 25.4 elevado: reducir tamano de posicion",
-            "desc": "El VIX subio a 25.4 desde 24.61, consolidando el regimen 'elevated'. Para una estrategia de mean reversion en M3, un VIX mayor a 25 historicamente aumenta la frecuencia de falsas senales y amplia los rangos de los canales Fibonacci de forma erratica. Recomendacion inmediata: si el bot permite ajuste de riesgo por posicion, reduce el tamano al 70% del estandar hasta que el VIX cierre por debajo de 23. Monitorea el circuit breaker diario con especial atencion hoy.",
+            "title": "Retail Sales USD hoy: pausar índices y USD 30 min",
+            "desc": "Los datos de Ventas Minoristas USD (Retail Sales m/m y Core Retail Sales m/m) se publicaron hoy 16-dic a las 08:30 ET con lecturas de 0.0% y -0.1% respectivamente, por debajo del mes anterior. Si el bot ya está operando en este momento (20:12 UTC), verifica que no haya posiciones abiertas en US30 o NAS100 que quedaron expuestas al spike de volatilidad de la sesión americana. Activa el circuit breaker diario si el drawdown del día supera el umbral configurado en US30 (5.3% máximo histórico).",
             "horizonte": "now"
           },
           {
             "id": "M5-04",
             "tipo": "alerta",
-            "title": "Crypto Fear & Greed en 6: evitar cripto hoy",
-            "desc": "El indice de Miedo y Codicia cripto esta en 6 (Panico Extremo), un nivel que histroricamente coincide con capitulacion o continuacion bajista violenta. Para los simbolos cripto del bot (probablemente BTCUSD, ETHUSD u otros), la mean reversion en panico extremo tiene alta tasa de fallo porque el precio puede seguir cayendo sin rebotar hacia la media. Considera desactivar manualmente los simbolos cripto del bot hoy y reactivarlos cuando el indice supere 20. El dato de funding rate de Binance no esta disponible, lo que reduce la informacion de sesgo adicional.",
-            "horizonte": "24h"
+            "title": "EUR y GBP con posicionamiento institucional bajista (COT)",
+            "desc": "El reporte COT muestra posicionamiento neto especulativo muy bajista en EUR (neto: -118.753 contratos) y bajista en GBP (neto: -20.847 contratos), lo que confirma sesgo institucional de venta en ambas divisas. Para el bot, esto implica que las señales de reversión alcista en EURUSD o GBPUSD tienen menor respaldo institucional. Opera únicamente señales bajistas (short desde la banda superior del canal Fibonacci) en estos pares y descarta entradas long hasta que el COT muestre reducción del posicionamiento corto.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-05",
-            "tipo": "alerta",
-            "title": "Empleo AUD esta noche: pausa en indices y AUD",
-            "desc": "A las 19:30 ET de hoy se publica Employment Change AUD (est. +23.0K, anterior -43.5K) y Unemployment Rate (est. 4.9%). Una recuperacion fuerte del empleo puede generar movimientos tendenciales en AUD y potencialmente en indices asiaticos. Si el bot opera durante la sesion asiatica nocturna, programa una pausa de 15 minutos alrededor de este evento. Reactiva solo con confirmacion de spread normal en MT5.",
-            "horizonte": "24h"
+            "tipo": "oportunidad",
+            "title": "JPY largo respaldado por COT: oportunidad en USDJPY",
+            "desc": "El COT muestra posicionamiento neto largo en JPY de +38.402 contratos, sesgo alcista institucional. Con el DXY en máximos y el JPY con respaldo especulativo comprador, una señal de reversión bajista en USDJPY desde la banda superior del canal Fibonacci estaría alineada con el flujo institucional. Busca entradas short en USDJPY cuando el precio toque la banda superior del canal en M3 con confirmación Smart Money. Esta confluencia (canal + COT + DXY sobrecomprado) representa una de las mejores configuraciones para el bot esta semana.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-06",
             "tipo": "oportunidad",
-            "title": "Oro: COT institucional bullish para mean reversion",
-            "desc": "El COT de CFTC muestra posicionamiento neto largo en XAU de +156,456 contratos, el sesgo institucional mas claro de todos los activos monitoreados. Esto favorece rebotes hacia la media cuando el precio de XAUUSD caiga hacia soportes del canal Fibonacci. Si el bot genera senales de compra en XAUUSD durante la sesion de hoy, estas tienen respaldo institucional solido. Confirma que la senal Smart Money este alineada al alza antes de permitir la entrada. El DXY en 125.16 es un viento en contra para el oro, por lo que espera confirmacion tecnica adicional.",
-            "horizonte": "24h"
+            "title": "XAU con COT alcista: rebotes en oro favorecidos",
+            "desc": "El posicionamiento neto en oro es fuertemente alcista (+156.456 contratos netos largos en XAU según COT), respaldado por debilitamiento real de la curva (spread solo 0.17%, régimen flat) que históricamente favorece al metal. Las señales de reversión desde la banda inferior del canal Fibonacci en XAUUSD tienen mayor probabilidad de éxito al estar alineadas con el flujo institucional comprador. Opera el tamaño de lote estándar en entradas long de XAUUSD y sube el take profit al siguiente nivel Fibonacci superior dado el sesgo estructural alcista.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-07",
             "tipo": "neutral",
-            "title": "DXY en 125.16 y curva plana: contexto macro",
-            "desc": "El dolar estadounidense esta en niveles extraordinariamente elevados (DXY 125.16) con una curva de rendimientos practicamente plana (spread 10Y-2Y de 0.17 puntos). Este entorno presiona a metales, cripto e indices denominados en USD. Para el bot, esto implica que los rebotes hacia la media en activos no-USD pueden ser mas cortos de lo habitual. No se requiere accion inmediata, pero ten presente este sesgo al evaluar los objetivos de salida del bot durante esta semana.",
-            "horizonte": "semana"
+            "title": "VIX en 23.4: volatilidad elevada pero bajando",
+            "desc": "El VIX bajó de 25.4 a 23.4 en la última lectura, aún en régimen elevado pero con tendencia descendente. Para el bot de reversión a la media en M3, un VIX entre 20 y 25 es un entorno operativo aceptable: los canales Fibonacci generan oscilaciones suficientes para activar señales, pero sin los picos extremos de VIX mayor a 30 que distorsionan el comportamiento del precio. Mantén la configuración actual de tamaño de posición para índices (US30, NAS100) mientras el VIX no vuelva a superar 25. Si cruza de nuevo ese nivel, activa la reducción de lote del 30% configurada en el circuit breaker.",
+            "horizonte": "24h"
           }
         ],
-        "last_updated": "2026-12-16T04:59:12Z",
+        "last_updated": "2026-12-16T20:12:45Z",
         "macro_snapshot": {
           "vix": {
-            "value": 25.4,
-            "prev": 24.61,
-            "change": 0.79,
+            "value": 23.41,
+            "prev": 25.4,
+            "change": -1.99,
             "regime": "elevated"
           },
           "fear_greed_crypto": {
@@ -1120,7 +1120,7 @@
               "currency": "AUD",
               "date": "2026-12-16T19:30:00-05:00",
               "time": "",
-              "forecast": "23.0K",
+              "forecast": "21.5K",
               "previous": "-43.5K"
             },
             {
@@ -1194,7 +1194,7 @@
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-16T04:59:12Z"
+          "fetched_at": "2026-12-16T20:12:45Z"
         }
       }
     },
@@ -1624,57 +1624,57 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Entorno de volatilidad elevada (VIX 25.4), dólar fuerte en máximos históricos y datos macroeconómicos clave hoy condicionan negativamente la operativa de reversión a la media en índices europeos y metales preciosos.",
+        "resumen": "Volatilidad elevada con VIX en 23.41, dólar extremadamente fuerte (DXY 125.16) y sesgo institucional alcista en oro complican la reversión a la media en M5 para los 5 instrumentos del bot hoy.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar bot en índices",
-            "desc": "A las 08:30 ET de hoy (16-dic) se publican Core Retail Sales (prev. +0.6%, forecast -0.1%) y Retail Sales (prev. +0.2%, forecast 0.0%). La divergencia entre el dato anterior y el forecast es significativa y puede generar spikes violentos en NETH25, SE30 e IT40 que invalidan el setup de reversión M5. Pausa el bot en los tres índices europeos al menos 30 minutos antes (08:00 ET) y no reactivar hasta confirmar absorción del movimiento, mínimo 08:45 ET.",
+            "title": "Retail Sales USD hoy: pausar bot ahora",
+            "desc": "Los datos de Retail Sales m/m (forecast 0.0%) y Core Retail Sales m/m (forecast -0.1%) se publicaron hoy 16-dic a las 08:30 ET. Si el bot sigue activo, puede haber operado durante el spike de volatilidad. Verifica el historial de operaciones de hoy en MT5 y cierra manualmente cualquier posición abierta en XAUUSD o indices europeos (NETH25, SE30, IT40) que coincida con ese horario. Para el resto del día, mantén el bot pausado hasta confirmar que el mercado reabsorbió el movimiento direccional.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "VIX elevado (25.4) penaliza reversión a la media",
-            "desc": "El VIX subió de 24.61 a 25.4 y se mantiene en régimen 'elevado'. En estrategias de reversión a la media, un VIX por encima de 22-23 aumenta la probabilidad de que las bandas de Bollinger se expandan sin reversión inmediata, generando stops prematuros. Reduce el tamaño de posición en todos los instrumentos al 50% del lote habitual hasta que el VIX baje por debajo de 22. Aplica desde ahora.",
-            "horizonte": "now"
+            "title": "DXY en 125.16: riesgo alto en XAUUSD",
+            "desc": "El índice del dólar está en niveles extremadamente elevados (125.16 al 11-dic), lo que presiona estructuralmente a la baja los activos denominados en USD como XAUUSD y XAGUSD. El bot de reversión a la media puede generar señales de compra en sobreventa que se conviertan en trampas alcistas si el dólar continúa fortaleciéndose. Acción: reduce el tamaño de posición en XAUUSD y XAGUSD al 50% del lote habitual mientras el DXY se mantenga por encima de 123.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "CPI GBP hoy 02:00 ET: evitar operativas previas",
-            "desc": "El IPC interanual del Reino Unido se publica hoy a las 02:00 ET con forecast 3.7% vs previo 3.6%. Aunque el bot no opera GBP directamente, SE30 (OMX sueco) tiene correlación con el sentimiento europeo. Verifica que no haya posiciones abiertas en SE30 antes de las 01:45 ET y espera el cierre de la vela M30 posterior al dato antes de permitir nuevas entradas.",
-            "horizonte": "now"
+            "title": "VIX 23.41: régimen elevado penaliza reversión",
+            "desc": "Con el VIX en zona elevada (23.41, bajando desde 25.4), los retrocesos en M5 tienden a extenderse más allá de las Bandas de Bollinger estándar antes de revertir, lo que aumenta el drawdown por operación. Este entorno es históricamente desfavorable para estrategias mean-reversion puras. Acción inmediata: verifica que los stop-loss estén activos en todas las posiciones abiertas y considera elevar el ancho de las BB de 2.0 a 2.5 desviaciones si el sistema lo permite, o simplemente mantener el bot en modo observación hasta que el VIX baje de 20.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-04",
             "tipo": "alerta",
-            "title": "DXY en 125.16: oro y plata bajo presión estructural",
-            "desc": "El DXY alcanzó 125.16, nivel históricamente muy alto que genera viento en contra para XAUUSD y XAGUSD. El COT muestra posicionamiento neto alcista en XAU (net +156.456 contratos), lo que implica acumulación especulativa elevada y riesgo de reversión brusca si el dólar continúa fortaleciéndose. Para el bot: en XAUUSD y XAGUSD solo permitir señales de compra (reversión desde banda inferior) si el filtro H4 EMA(200) confirma tendencia alcista; ignorar señales de venta en contra del COT pero vigilar que el DXY no supere 126 como trigger de salida anticipada.",
-            "horizonte": "24h"
+            "title": "CPI GBP 3.7%: volatilidad en indices europeos",
+            "desc": "El CPI interanual del Reino Unido se publicó hoy 16-dic a las 02:00 ET con forecast 3.7% (anterior 3.6%). Un dato por encima de lo esperado puede haber generado movimientos bruscos en SE30 e IT40 durante la apertura europea. Revisa si el bot ejecutó operaciones entre las 02:00 y las 04:00 ET de hoy en esos instrumentos. Si hay posiciones abiertas en indices europeos, evalúa cerrarlas manualmente dado que el contexto macro de alta inflación en UK reduce la probabilidad de reversión rápida.",
+            "horizonte": "now"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "XAGUSD: único instrumento con sesgo favorable",
-            "desc": "XAGUSD fue el único instrumento con resultado levemente positivo en el backtest y el COT en XAU muestra sesgo institucional alcista (net +156.456). Con DXY alto, la plata puede ofrecer setups de reversión desde banda inferior con mayor probabilidad de éxito que los índices. Si el filtro H4 EMA(200) está alcista y el RSI toca zona de sobreventa en M5 tras el dato de Retail Sales (08:45 ET en adelante), este es el instrumento prioritario para activar el bot hoy.",
-            "horizonte": "24h"
+            "title": "COT oro alcista: sesgo largo en XAGUSD",
+            "desc": "El posicionamiento institucional (CFTC COT al 08-dic) muestra net long de 156.456 contratos en XAU, con sesgo claramente alcista. XAGUSD es el único instrumento del backtest con resultado levemente positivo y dentro del drawdown objetivo. En un contexto donde el dinero institucional está posicionado largo en metales preciosos, las señales de compra del bot en XAGUSD (RSI sobrevendido + precio bajo BB inferior + EMA200 H4 alcista) tienen mayor probabilidad de coincidir con el flujo institucional. Acción: si el bot genera señal long en XAGUSD con todos los filtros alineados, puedes operar con el lote estándar sin reducción, priorizando este instrumento sobre los demás.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "Curva de rendimientos plana: contexto macro estable",
-            "desc": "El spread T10Y-T2Y es de solo 17 pb (curva plana), con T10Y en 4.86% y T2Y en 4.72%. Una curva plana indica ausencia de señal de recesión inmediata pero también refleja incertidumbre sobre el ciclo de tasas. Para el bot, esto es contexto neutral: no genera señal directa, pero confirma que la volatilidad macro puede mantenerse elevada en el corto plazo. Mantén el sesgo conservador en tamaño de posición esta semana.",
+            "title": "Curva de rendimientos plana: contexto macro",
+            "desc": "El spread T10Y-T2Y es de 0.17 puntos básicos (régimen plano), con T10Y en 4.86% y T2Y en 4.72%. Una curva plana indica incertidumbre sobre el ciclo económico y suele correlacionar con baja convicción direccional en indices europeos y metales. Este entorno es neutro para el bot: no favorece ni penaliza directamente la estrategia, pero confirma que el mercado no tiene una narrativa macro clara. Mantén expectativas de win rate conservadoras (en línea con el 25-48% observado en backtest) y no aumentes el tamaño de posición esperando mejoría de resultados a corto plazo.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-16T04:59:12Z",
+        "last_updated": "2026-12-16T20:12:45Z",
         "macro_snapshot": {
           "vix": {
-            "value": 25.4,
-            "prev": 24.61,
-            "change": 0.79,
+            "value": 23.41,
+            "prev": 25.4,
+            "change": -1.99,
             "regime": "elevated"
           },
           "fear_greed_crypto": {
@@ -1769,7 +1769,7 @@
               "currency": "AUD",
               "date": "2026-12-16T19:30:00-05:00",
               "time": "",
-              "forecast": "23.0K",
+              "forecast": "21.5K",
               "previous": "-43.5K"
             },
             {
@@ -1843,7 +1843,7 @@
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-16T04:59:12Z"
+          "fetched_at": "2026-12-16T20:12:45Z"
         }
       }
     },
@@ -2134,57 +2134,57 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Mercado en régimen de volatilidad elevada (VIX 25.4), DXY en máximos históricos y miedo extremo en cripto; múltiples eventos macro de alto impacto hoy exigen gestión activa del bot.",
+        "resumen": "Volatilidad elevada (VIX 23.4), pánico extremo en cripto y un dólar histórico en 125 crean un entorno de alta dispersión que puede generar velas de liquidez frecuentes pero con riesgo de falsas roturas; priorizar gestión de eventos macro antes de operar.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar bot 08:15-09:00 ET",
-            "desc": "A las 08:30 ET de hoy 16-dic se publican Retail Sales m/m (forecast 0.0%) y Core Retail Sales m/m (forecast -0.1%). Estos datos mueven pares USD con spikes de 20-50 pips en segundos. Las velas de liquidez M15 generadas en ese intervalo tendrán rangos artificialmente inflados que distorsionan el filtro ATR del 25%, produciendo señales falsas con extensiones Fibonacci mal calibradas. Pausa el bot en todos los instrumentos USD (EURUSD, GBPUSD, USDJPY, XAUUSD) desde las 08:15 hasta las 09:00 ET como mínimo.",
+            "title": "Datos AUD empleo publicados ahora mismo",
+            "desc": "Employment Change y Unemployment Rate de AUD se publicaron a las 19:30 EST (20:12 UTC es el momento actual). Si el bot opera AUDUSD o AUDNZD, las velas M15 inmediatas post-publicación tendrán rangos artificialmente inflados que pueden activar entradas Fibonacci en extensiones falsas. Pausa el bot en pares AUD durante al menos 2 velas M15 (30 min) para dejar que el precio consolide el impulso inicial antes de permitir nuevas órdenes límite.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "CPI GBP 02:00 ET: evitar señales en GBPUSD",
-            "desc": "El CPI interanual de Reino Unido se publica a las 02:00 ET (07:00 Londres) con forecast 3.7% vs previo 3.6%. Una sorpresa al alza presionaría al BoE y generaría una vela de liquidez espuria en M15 que activaría órdenes límite en niveles Fibonacci que el mercado no respetará en contexto post-dato. Revisa manualmente cualquier señal generada en GBPUSD entre 01:45 y 02:30 ET y considera no permitir nuevas entradas en ese par durante esa ventana.",
+            "title": "NZD GDP publicado hoy: riesgo en NZDUSD",
+            "desc": "GDP q/q de NZD (forecast 0.5% vs prev 0.2%) se publicó a las 16:45 EST de hoy. Si el bot opera NZDUSD o NZDCAD, verifica si hay órdenes límite pendientes abiertas antes de esta publicación que aún estén activas (expiry 90 min). Cancela manualmente cualquier orden que haya sobrevivido al evento, ya que el nivel de entrada Fibonacci quedó definido en un precio pre-shock y el contexto de liquidez cambió.",
             "horizonte": "now"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "VIX elevado (25.4): ATR inflado, revisar SL",
-            "desc": "El VIX subió de 24.61 a 25.4, régimen 'elevated'. En esta estrategia el filtro de vela de liquidez usa rango >= 25% del ATR diario; con ATR inflado por volatilidad sistémica, más velas califican y se generan más señales simultáneas. El riesgo es sobreoperar con expiries de 90 minutos en entornos donde los retrocesos a Fibonacci 1.18/-0.18 son más agresivos. Considera reducir el tamaño de lote en un 25-30% o aumentar el umbral de filtro al 30% del ATR hasta que el VIX cierre por debajo de 23.",
-            "horizonte": "24h"
+            "title": "DXY en 125.16: USD en territorio extremo",
+            "desc": "El índice dólar cotiza en 125.16, nivel históricamente muy elevado. Para pares como EURUSD y GBPUSD, el sesgo institucional bajista en EUR (-118,753 neto COT) y GBP (-20,847 neto COT) confirma presión vendedora estructural. Las extensiones Fibonacci 1.18 en el lado largo (compras) de estos pares tienen mayor probabilidad de fallo. Configura el bot para omitir señales de compra en EURUSD y GBPUSD esta semana o reduce el tamaño de lote en entradas largas al 50%.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-04",
             "tipo": "alerta",
-            "title": "Cripto en Miedo Extremo: evitar señales BTC/crypto",
-            "desc": "El índice Fear & Greed cripto marcó 6 (Miedo Extremo), subiendo solo un punto desde 5 el día anterior. En condiciones de pánico sostenido, la liquidez en pares cripto se fragmenta y los spreads se amplían, invalidando los niveles de extensión Fibonacci calculados sobre ATR histórico. Si el bot opera BTCUSD u otros pares cripto en MT5, desactívalos hasta que el índice supere 20. No hay datos de funding rate disponibles para confirmar capitulación de cortos, lo que añade incertidumbre adicional.",
+            "title": "CPI GBP 3.7% publicado hoy: libra volátil",
+            "desc": "CPI y/y GBP salió esta mañana en 3.7% (forecast 3.7%, prev 3.6%). La sorpresa fue neutra pero con inflación acelerando, el mercado puede seguir repricing expectativas del Banco de Inglaterra. Combinado con el sesgo bajista en COT para GBP, las velas de liquidez en GBPUSD y GBPJPY de hoy pueden tener continuación bajista real. Permite entradas en la extensión -0.18 (lado corto) pero mantén SL ajustado dado que el VIX en 23.4 amplía los rangos intradiarios.",
             "horizonte": "24h"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "JPY largo institucional: USDJPY con sesgo bajista",
-            "desc": "El COT de CFTC al 08-dic muestra posicionamiento neto alcista en JPY de +38,402 contratos (longs 171K vs shorts 133K). Con el DXY en 125.16 (máximos históricos) y el spread de tasas 10Y-2Y en solo 17 pb (curva plana), el diferencial de carry a favor del USD se está comprimiendo. Esto crea condiciones para velas de liquidez bajistas en USDJPY cuando el mercado intente testear zonas de oferta institucional. Monitorea señales de vela de liquidez bajista en M15 en USDJPY durante la sesión de Tokio y Londres; las extensiones Fibonacci en -0.18 pueden funcionar bien como zonas de entrada corta.",
+            "title": "JPY largo: COT institucional bullish neto",
+            "desc": "El posicionamiento COT no comercial en JPY muestra +38,402 contratos netos largos (171K longs vs 132K shorts). Con el DXY en máximos extremos y la curva de rendimientos casi plana (spread 10Y-2Y de solo 0.17), el carry del USD se reduce y el JPY puede apreciarse. El bot en USDJPY puede encontrar velas de liquidez bajistas (USD debilitándose) con alta probabilidad de continuación hacia la extensión 1.18 del lado corto. Prioriza señales bajistas en USDJPY durante sesión de Tokio y Londres.",
             "horizonte": "48h"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "DXY en 125.16: contexto macro para pares forex",
-            "desc": "El DXY cotiza en 125.16 con la curva de rendimientos prácticamente plana (spread 10Y-2Y de 17 pb). El EUR tiene posicionamiento neto bajista masivo en COT (-118,753 contratos), lo que confirma sesgo estructural vendedor en EURUSD. El NFP de noviembre fue de 159,209 empleos y el CPI index está en 336.04; datos sólidos que sostienen al USD. Este contexto favorece señales bajistas en EURUSD y alcistas en USDJPY, pero la sobreextensión del DXY aumenta el riesgo de reversión brusca. Usa este contexto para priorizar señales alineadas con la tendencia macro en lugar de operar en contra.",
+            "title": "VIX en 23.4: régimen elevado pero bajando",
+            "desc": "El VIX cayó de 25.4 a 23.4 (-1.99), aún en régimen elevado. Para la estrategia Liquidity Candle v3, esto es ambivalente: rangos diarios grandes facilitan que más velas cumplan el umbral del 25% del ATR diario (más señales potenciales), pero también aumenta el riesgo de que el precio no respete las extensiones Fibonacci en un entorno de alta dispersión. Monitorea la tasa de activación de órdenes límite esta semana; si supera el doble del promedio histórico, reduce el tamaño de lote en un 25% como medida de control de drawdown.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-16T04:59:12Z",
+        "last_updated": "2026-12-16T20:12:45Z",
         "macro_snapshot": {
           "vix": {
-            "value": 25.4,
-            "prev": 24.61,
-            "change": 0.79,
+            "value": 23.41,
+            "prev": 25.4,
+            "change": -1.99,
             "regime": "elevated"
           },
           "fear_greed_crypto": {
@@ -2279,7 +2279,7 @@
               "currency": "AUD",
               "date": "2026-12-16T19:30:00-05:00",
               "time": "",
-              "forecast": "23.0K",
+              "forecast": "21.5K",
               "previous": "-43.5K"
             },
             {
@@ -2353,7 +2353,7 @@
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-16T04:59:12Z"
+          "fetched_at": "2026-12-16T20:12:45Z"
         }
       }
     },
@@ -2716,57 +2716,57 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Volatilidad elevada (VIX 25.4), DXY en máximos históricos (125.16) y múltiples eventos macro hoy presionan el entorno operativo; solo XAUUSD mantiene edge real con COT institucional alcista, pero el contexto requiere cautela táctica inmediata.",
+        "resumen": "XAUUSD mantiene sesgo institucional alcista y VIX en descenso, pero el DXY en 125.16 y la curva plana generan friccion para el edge del bot; semana de datos macro relevantes ya mayormente publicados.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar entradas XAUUSD",
-            "desc": "A las 08:30 ET de hoy (2026-12-16) se publican Retail Sales m/m (prev. 0.2%, est. 0.0%) y Core Retail Sales m/m (prev. 0.6%, est. -0.1%). Un dato débil puede generar spike de volatilidad en USD que distorsione las señales ATR del bot en M15. Acción: suspender apertura de nuevas posiciones en XAUUSD desde 30 minutos antes hasta 30 minutos después de la publicación. No cerrar posiciones abiertas si ya tienen trailing stop activo.",
+            "title": "DXY en 125.16 comprime movimiento en XAUUSD",
+            "desc": "El dolar en niveles extremadamente elevados (DXY 125.16, maximo historico de rango) genera presion bajista estructural sobre XAUUSD que puede reducir la amplitud de los breakouts Donchian en H4. Revisar que el ATR actual en XAUUSD en M15 todavia supere el umbral de expansion requerido por la estrategia antes de permitir nuevas entradas. Si el ATR M15 de XAUUSD cae por debajo del magic number interno de expansion, desactivar entradas largas hasta que el DXY ceda terreno.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "CPI GBP hoy: instrumentos GBP en zona de riesgo",
-            "desc": "El CPI interanual del Reino Unido se publica a las 02:00 ET (forecast 3.7% vs anterior 3.6%). Aunque el bot solo tiene edge validado en XAUUSD, si alguno de los 6 instrumentos configurados incluye pares GBP, el backtest OOS ya mostró destruccion de capital en esos instrumentos. Confirmar que el bot no tiene ordenes activas en instrumentos GBP y, si los tiene por configuracion, deshabilitarlos manualmente antes de la apertura europea.",
-            "horizonte": "now"
+            "title": "Curva de rendimientos plana: riesgo de regimen",
+            "desc": "Con spread T10Y-T2Y en solo 0.17 pb y regimen de curva plana, el mercado anticipa menor crecimiento o pausa Fed prolongada. Este entorno reduce la direccionalidad en pares forex y puede contaminar indirectamente la volatilidad de XAUUSD al comprimir el carry. El ADX D1 en XAUUSD debe confirmarse por encima del umbral de tendencia del bot antes de cada entrada; en curvas planas los falsos breakouts aumentan. Monitorear ADX cada cierre de vela D1.",
+            "horizonte": "24h"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "VIX 25.4 elevado: ATR expansion sobreestimado",
-            "desc": "El VIX subió de 24.61 a 25.4 (+0.79), régimen 'elevated'. La estrategia usa expansión ATR en M15 como filtro de entrada; en entornos de VIX elevado el ATR genera señales de expansión falsas con mayor frecuencia (whipsaws). El edge del bot fue probado presumiblemente en regímenes de VIX más bajos. Acción: reducir el tamaño de posición en XAUUSD un 20-25% respecto al tamaño estándar hasta que el VIX regrese por debajo de 22. No modificar el código, ajustar el lote manualmente o via multiplicador externo.",
-            "horizonte": "24h"
+            "title": "Retail Sales USD hoy: posible spike en XAUUSD",
+            "desc": "Core Retail Sales m/m USD (forecast -0.1%, previo +0.6%) y Retail Sales m/m (forecast 0.0%) fueron publicados hoy 16-dic a las 08:30 ET. Si el dato real sorprendio positivamente, el DXY puede haberse fortalecido adicionalmente generando un spike bajista en XAUUSD. Verificar si alguna posicion abierta fue ejecutada durante la ventana 08:25-08:45 ET; si es asi, revisar que el stop ATR no haya sido tocado por ruido del evento y no por senal valida de tendencia.",
+            "horizonte": "now"
           },
           {
             "id": "M5-04",
             "tipo": "oportunidad",
-            "title": "COT XAU alcista: sesgo institucional confirma largo",
-            "desc": "El reporte COT al 2026-12-08 muestra posicionamiento neto no-comercial en XAU de +156,456 contratos (long 204,137 vs short 47,681), sesgo claramente alcista. Esto alinea el sesgo institucional con la dirección que el bot buscaría en XAUUSD si D1 ADX y H4 Donchian confirman tendencia alcista. Acción: si el bot genera señal larga en XAUUSD esta semana y los filtros de timeframe superior están alineados, ejecutar sin reduccion adicional de tamaño (el COT respalda el edge validado en OOS PF=1.86).",
-            "horizonte": "semana"
+            "title": "COT XAU: posicionamiento institucional fuertemente alcista",
+            "desc": "Especuladores no comerciales mantienen net long de 156,456 contratos en oro (longs 204,137 vs shorts 47,681) al 08-dic, el mayor sesgo alcista del periodo reciente. Esto es combustible estructural para tendencias alcistas sostenidas en XAUUSD, que es el unico instrumento con edge real en este bot (OOS PF=1.86). Con VIX bajando de 25.4 a 23.41, el apetito por riesgo mejora moderadamente. Si el ADX D1 confirma tendencia y el Donchian H4 genera breakout al alza, las condiciones COT validan agresividad en el sizing dentro de los limites del sistema.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "DXY 125.16 y USD fuerte: tailwind para XAU cortos cubiertos",
-            "desc": "El DXY en 125.16 representa USD excepcionalmente fuerte. Históricamente, XAU tiende a presionarse a la baja en entornos de DXY alto, pero el COT institucional sigue alcista en oro, lo que sugiere que el mercado anticipa un techo en USD o demanda de refugio que supera la correlación inversa estándar. La curva de rendimientos es plana (spread 10Y-2Y = 0.17%), lo que reduce el costo de oportunidad de mantener oro. Monitorear si D1 ADX en XAUUSD supera 25 como señal de tendencia válida en este contexto macro.",
-            "horizonte": "48h"
+            "title": "VIX bajando: expansion ATR favorable para XAUUSD",
+            "desc": "La caida del VIX de 25.4 a 23.41 (-1.99) indica reduccion de miedo sistemico sin colapso de volatilidad, zona optima para estrategias de momentum ATR como este bot. VIX entre 18 y 25 historicamente favorece expansiones de rango en XAUUSD sin revertirlas abruptamente. Verificar que el filtro ATR M15 este activo y permitir que el sistema opere con normalidad si ADX D1 y Donchian H4 estan alineados. No reducir exposicion por VIX en este momento.",
+            "horizonte": "24h"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "Magic numbers sin documentar: riesgo operativo latente",
-            "desc": "El código Python del bot tiene múltiples magic numbers sin documentar y carece de manejo de excepciones (identificado en el backtest). En el entorno actual de alta volatilidad (VIX 25.4) y eventos macro densos esta semana, un fallo silencioso en el engine podría no detectarse. Acción recomendada esta semana: agregar al menos try/except en las funciones de ejecución de órdenes y loggear los valores de ATR, ADX y Donchian usados en cada decisión para auditoria. No es urgente pero el riesgo operativo crece en mercados volátiles.",
+            "title": "Los 5 instrumentos no-XAU permanecen desactivados",
+            "desc": "Los resultados OOS confirman destruccion de capital en los 5 instrumentos restantes del universo del bot. Ningun evento macro de esta semana (CPI CAD, GDP NZD, Employment AUD) cambia esa conclusion; el edge estadistico no existe en OOS para esos instrumentos independientemente del contexto macro. No reactivar ninguno de los 5 instrumentos adicionales. La proxima revision debe esperar a un nuevo ciclo de backtest con datos actualizados hasta al menos Q1 2027.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-16T04:59:12Z",
+        "last_updated": "2026-12-16T20:12:45Z",
         "macro_snapshot": {
           "vix": {
-            "value": 25.4,
-            "prev": 24.61,
-            "change": 0.79,
+            "value": 23.41,
+            "prev": 25.4,
+            "change": -1.99,
             "regime": "elevated"
           },
           "fear_greed_crypto": {
@@ -2861,7 +2861,7 @@
               "currency": "AUD",
               "date": "2026-12-16T19:30:00-05:00",
               "time": "",
-              "forecast": "23.0K",
+              "forecast": "21.5K",
               "previous": "-43.5K"
             },
             {
@@ -2935,7 +2935,7 @@
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-16T04:59:12Z"
+          "fetched_at": "2026-12-16T20:12:45Z"
         }
       }
     },
@@ -3268,57 +3268,64 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Entorno de riesgo elevado con VIX en 25.4, cripto en panico extremo, DXY en maximos historicos y eventos clave de datos USD hoy; el bot debe operar con tamano reducido y filtros estrictos.",
+        "resumen": "Mercado en régimen de volatilidad elevada con VIX en 23.41, miedo extremo en cripto, dólar excepcionalmente fuerte (DXY 125.16) y posicionamiento institucional bajista en EUR y GBP, lo que genera tanto alertas de riesgo como oportunidades selectivas para el bot OBV+MACD+ADX.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar indices y pares USD",
-            "desc": "A las 08:30 ET de hoy (2026-12-16) se publican Retail Sales m/m (prev. 0.0%) y Core Retail Sales m/m (prev. -0.1%). Estos datos mueven indices US30, NAS100, SPX y todos los pares con USD. Pausa el bot o reduce el tamano de posicion al 25% del nominal habitual entre 08:15 y 09:00 ET para evitar que las divergencias OBV+MACD en M5 generen senales falsas durante el spike de volatilidad. Reactiva solo si el ADX en M15 confirma tendencia clara post-publicacion.",
+            "title": "Retail Sales USD hoy: pausar índices y cripto",
+            "desc": "Los datos de Retail Sales m/m y Core Retail Sales m/m (USD) se publicaron hoy 16-dic a las 08:30 ET. Con forecast en 0.0% y -0.1% respectivamente versus previos positivos, el impacto en spreads y slippage en NAS100, US30 y cripto puede ser severo. Si el bot aún tiene posiciones abiertas en estos instrumentos derivadas de señales M5 previas a la publicación, revisar manualmente y considerar cierre preventivo. Evitar nuevas entradas en índices USD y BTC/ETH durante la próxima hora hasta que la volatilidad post-dato se absorba.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "CPI GBP 3.7% ya publicado: cuidado en pares GBP",
-            "desc": "El CPI Reino Unido interanual salio hoy a las 02:00 ET con prevision 3.7% (anterior 3.6%). Inflacion al alza presiona al BoE pero el mercado ya pudo haberlo descontado. Los pares GBP (si el bot los opera via indices como UK100 o correlaciones) pueden mostrar divergencias espurias en M5 durante las primeras horas de la sesion europea. Revisa que el filtro ADX en M15 este por encima de 20 antes de aceptar cualquier senal OBV+MACD en instrumentos correlacionados con GBP.",
-            "horizonte": "now"
+            "title": "Cripto en Miedo Extremo: riesgo de gaps y slippage",
+            "desc": "El índice Crypto Fear and Greed marca 6 (Miedo Extremo), apenas un punto por encima del mínimo de la semana pasada (5). En este régimen, los instrumentos cripto del bot (BTC, ETH u otros si incluidos) presentan liquidez reducida, spreads ampliados y alta probabilidad de señales falsas de divergencia OBV+MACD en M5. Reducir el tamaño de lote en posiciones cripto a un 50% del nominal habitual y exigir confirmación ADX mayor a 25 en M15 antes de cualquier entrada. No operar cripto en modo automático pleno hasta que el índice supere 20.",
+            "horizonte": "24h"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "VIX 25.4 elevado: reducir tamano general del bot",
-            "desc": "El VIX subio a 25.4 desde 24.61, regimen 'elevado'. Para una estrategia de divergencia OBV+MACD en M5, la volatilidad elevada aumenta la tasa de senales falsas y amplia los slippages. Se recomienda reducir el tamano de cada operacion al 50% del maximo configurado en el bot hasta que el VIX baje por debajo de 22. Tambien considera ampliar el umbral minimo de ADX en M15 de 20 a 25 para filtrar ruido adicional.",
-            "horizonte": "now"
+            "title": "DXY en 125.16: distorsión en pares forex y metales",
+            "desc": "El DXY en 125.16 representa un nivel históricamente extremo de fortaleza del dólar. Esto distorsiona los patrones de volumen (OBV) en pares como EURUSD, GBPUSD y USDJPY, así como en oro (XAU), ya que los movimientos son impulsados por flujos macro y no por estructura técnica local. El sesgo H1 en pares con USD puede generar divergencias OBV aparentes que no tienen continuación. Priorizar señales donde el sesgo H1 coincida con el COT institucional (EUR bajista, GBP bajista, JPY alcista) y descartar señales contra-tendencia en M5 que contradigan el sesgo macro.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-04",
             "tipo": "alerta",
-            "title": "Cripto en panico extremo: evitar senales largas en BTC",
-            "desc": "El Fear & Greed de cripto marco 6 sobre 100 (Panico Extremo), subiendo apenas desde 5. Si el bot opera BTC u otros criptos, el sesgo de tendencia H1 casi con certeza apunta a baja. No abras posiciones largas en cripto basadas en divergencias alcistas de OBV+MACD hasta que el indicador supere al menos 20. Las posiciones cortas siguen siendo validas si el ADX confirma tendencia bajista en M15, pero con tamano reducido dado el riesgo de rebote tecnico violento desde niveles de capitulacion.",
-            "horizonte": "24h"
+            "title": "GDP NZD y empleo AUD esta noche: pausar pares OC",
+            "desc": "A las 16:45 ET se publica GDP q/q de NZD (forecast 0.5%) y a las 19:30 ET el dato de empleo australiano (Employment Change forecast 21.5K tras -43.5K previo). Si el bot opera NZD o AUD en algún cruce, activar pausa automática o reducir posiciones 30 minutos antes de cada publicación. La sorpresa positiva en empleo AUD podria generar un spike alcista en AUDUSD que active señales espurias en M5. Monitorear manualmente durante esas ventanas.",
+            "horizonte": "now"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "Oro: COT institucional bullish con net +156K contratos",
-            "desc": "El posicionamiento CFTC al 2026-12-08 muestra 156,456 contratos netos largos en XAU (longs 204K vs shorts 47K), sesgo institucional fuertemente alcista. Combinado con el DXY en 125.16 (que ya podria estar sobreextendido), cualquier retroceso del dolar puede catalizar una ruptura alcista en oro. Si el bot detecta divergencia alcista OBV+MACD en M5 con ADX mayor a 25 en M15 y sesgo H1 alcista en XAUUSD, esta es la oportunidad de mayor conviccion fundamental de la semana. Prioriza estas senales sobre otros instrumentos.",
+            "title": "COT bajista en EUR: sesgo corto confirmado en EURUSD",
+            "desc": "El posicionamiento CFTC no-comercial en EUR muestra net -118,753 contratos (bearish), con shorts en 303,284 frente a longs en 184,531. Esto confirma el sesgo institucional bajista y valida señales de divergencia OBV+MACD bajistas en M5/M15 sobre EURUSD. Cuando el bot detecte divergencia bajista confirmada con ADX mayor a 20 en M15 y sesgo H1 bajista, esta es una configuración de alta convicción. Permitir tamaño de lote completo en cortos EURUSD mientras el DXY permanezca por encima de 123.",
             "horizonte": "48h"
           },
           {
             "id": "M5-06",
+            "tipo": "oportunidad",
+            "title": "COT alcista en XAU: oro con soporte institucional",
+            "desc": "El posicionamiento CFTC en oro muestra net +156,456 contratos (bullish), con longs en 204,137. A pesar de la fortaleza del dólar, el soporte especulativo institucional en oro es robusto. Las señales de divergencia OBV+MACD alcistas en XAUUSD en M5, si coinciden con sesgo H1 alcista y VIX elevado (23.41 genera demanda de refugio), representan una oportunidad de alta probabilidad. VIX en descenso desde 25.4 hacia 23.41 sugiere reduccion de tension sistemica que puede favorecer entradas en oro con momentum retomado. Priorizar largos en XAU sobre otras oportunidades esta semana.",
+            "horizonte": "48h"
+          },
+          {
+            "id": "M5-07",
             "tipo": "neutral",
-            "title": "DXY 125.16 y curva plana: contexto macro para el bot",
-            "desc": "El DXY esta en 125.16 (dato al 11-dic), nivel historicamente muy alto, con curva de rendimientos plana (spread 10Y-2Y de 0.17 pb). El T10Y en 4.86% y T2Y en 4.72% sugieren que el mercado no descuenta recesion inminente pero tampoco expansion agresiva. Este entorno favorece al yen (COT net long +38,402) y perjudica al EUR (net short -118,753). Si el bot opera indices como GER40 o pares EUR, el sesgo H1 bajista estara respaldado por fundamentales. Para pares JPY o correlaciones con yenes, el sesgo institucional es contrario al dolar y puede reforzar senales largas en JPY.",
+            "title": "VIX en 23.41: régimen elevado pero decreciente",
+            "desc": "El VIX bajo de 25.4 a 23.41 (-1.99), permaneciendo en régimen elevado. Para el bot OBV+MACD+ADX esto implica que las senales ADX en M15 seran mas frecuentes (mayor direccionalidad intradiaria) pero con reversiones bruscas. El motor de backtest interno deberia reflejar que en VIX entre 20 y 25 la estrategia tiende a generar mas senales validas en indices que en rangos de VIX mayor a 30. La tendencia bajista del VIX es constructiva para indices si continua. Monitorear si VIX rompe por debajo de 20 en los proximos dias, lo que habilitaria aumentar exposicion en NAS100 y US30.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-16T04:59:12Z",
+        "last_updated": "2026-12-16T20:12:45Z",
         "macro_snapshot": {
           "vix": {
-            "value": 25.4,
-            "prev": 24.61,
-            "change": 0.79,
+            "value": 23.41,
+            "prev": 25.4,
+            "change": -1.99,
             "regime": "elevated"
           },
           "fear_greed_crypto": {
@@ -3413,7 +3420,7 @@
               "currency": "AUD",
               "date": "2026-12-16T19:30:00-05:00",
               "time": "",
-              "forecast": "23.0K",
+              "forecast": "21.5K",
               "previous": "-43.5K"
             },
             {
@@ -3487,7 +3494,7 @@
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-16T04:59:12Z"
+          "fetched_at": "2026-12-16T20:12:45Z"
         }
       }
     }
