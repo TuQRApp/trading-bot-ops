@@ -331,179 +331,115 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Entorno mixto para bot_canal_fib_v3: VIX en zona normal favorece breakouts en XAUUSD, pero el miedo extremo en cripto (10/100) y el DXY en maximos historicos (125.16) generan condiciones adversas para BTCUSD y XAGUSD respectivamente.",
+        "resumen": "Mercado en régimen de calma relativa (VIX 14.94) pero con señales contradictorias: miedo extremo en cripto, DXY en máximos históricos cerca de 126 y posicionamiento institucional aún alcista en oro, lo que genera un entorno mixto para bot_canal_fib_v3 en sus tres instrumentos.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "BTC en Miedo Extremo: reducir exposicion ahora",
-            "desc": "El indice Crypto Fear and Greed marca 10/100 (Miedo Extremo), nivel historicamente asociado a capitulacion y volatilidad unidireccional a la baja. Para BTCUSD en M3, los breakouts falsos se multiplican en estos entornos porque el mercado carece de compradores que sostengan niveles. Accion inmediata: reducir el lote de BTCUSD al 50% del tamano habitual o activar manualmente el circuit breaker para ese instrumento hasta que el indice supere 25. Revisar cada manana antes de la sesion de Nueva York.",
+            "title": "BTC en Miedo Extremo: Riesgo de Gaps Violentos",
+            "desc": "El índice Crypto Fear and Greed marca 13 (Miedo Extremo), subiendo desde 10. En este régimen, BTCUSD tiende a presentar movimientos bruscos a la baja con liquidaciones en cascada que rompen canales de Fibonacci de forma espuria, generando señales falsas de breakout. Acción inmediata: reducir el tamaño de lote en BTCUSD al 50% del nominal hasta que el índice supere 25, o considerar pausar este instrumento individualmente desde el panel del bot.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "DXY en 125.16: presion bajista sobre XAGUSD",
-            "desc": "El dolar estadounidense cotiza en niveles extremadamente elevados (DXY 125.16), lo que supone un viento en contra estructural para los metales preciosos denominados en USD. XAGUSD es el instrumento mas sensible a la fortaleza del dolar dentro del bot. En este contexto, los breakouts alcistas en XAGUSD tienen mayor probabilidad de fallo. Accion: priorizar unicamente operaciones en la direccion del breakout bajista para XAGUSD, o reducir el lote a 1/3 del normal hasta que el DXY corrija por debajo de 123. Monitorizar diariamente.",
+            "title": "DXY en 125.88: Presión Bajista Extrema en XAUUSD y XAGUSD",
+            "desc": "El dólar está en niveles históricamente elevados (DXY 125.88 al 18-dic). Un dólar tan fuerte ejerce presión bajista estructural sobre XAUUSD y XAGUSD, aumentando la probabilidad de breakouts falsos al alza en el canal Fibonacci M3. Los niveles TP2 y TP3 pueden no alcanzarse antes de reversiones. Acción: ajustar manualmente el multiplicador de TP o activar solo TP1 en estos metales hasta que el DXY muestre corrección por debajo de 124.",
             "horizonte": "24h"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar durante publicacion",
-            "desc": "El 16 de diciembre a las 08:30 ET se publican Core Retail Sales m/m (prevision -0.1%) y Retail Sales m/m (prevision 0.0%) para USD. Datos peores de lo esperado podrian generar spikes abruptos en XAUUSD y XAGUSD que activen ordenes limite en puntos desfavorables. Accion: pausar el bot o cerrar ordenes pendientes entre 08:15 ET y 08:45 ET. Reiniciar solo si el spread vuelve a niveles normales y el canal de 20 barras en M3 se ha reformado con claridad.",
+            "title": "Semana de Liquidez Reducida: Navidad 2026",
+            "desc": "Hoy es 24 de diciembre. Los mercados operarán con volumen extremadamente reducido desde el cierre europeo de hoy hasta el 26 de diciembre. En MT5, los spreads de XAUUSD, XAGUSD y BTCUSD se ampliarán significativamente, lo que puede activar órdenes límite en zonas incorrectas del canal Fibonacci y disparar el circuit breaker de racha de pérdidas. Acción: pausar el bot completamente desde las 17:00 UTC de hoy hasta el 26 de diciembre a las 08:00 UTC. Reactivar solo tras confirmar spreads normales.",
             "horizonte": "now"
           },
           {
             "id": "M5-04",
             "tipo": "oportunidad",
-            "title": "COT oro: institucionales fuertemente largos",
-            "desc": "El reporte COT de CFTC muestra posicionamiento neto especulativo en XAU de +166.405 contratos (largos 211.940 vs cortos 45.535), sesgo marcadamente alcista. Esto valida la direccion larga en XAUUSD y sugiere que los breakouts al alza del canal Fibonacci tienen respaldo institucional. Accion: mantener configuracion completa de 3 ordenes limite en XAUUSD, sin reduccion de lote. Si el bot genera senal de breakout alcista en la sesion de Londres o Nueva York, dejar correr TP2 y TP3 sin ajustes prematuros.",
+            "title": "COT Oro: Institucionales Mantienen Sesgo Alcista",
+            "desc": "El reporte COT de CFTC al 21-dic muestra net long de 169.492 contratos en XAU, con longs en 213.044 frente a shorts en 43.552. Este posicionamiento institucional fuertemente alcista favorece que los breakouts al alza en el canal Fibonacci de XAUUSD tengan mayor probabilidad de continuación. Cuando el DXY muestre alguna corrección (por debajo de 124.50), los breakouts largos en XAUUSD en M3 serán de mayor calidad. Marcar esta confluencia para escalar el lote nominal de XAUUSD un 20% en ese momento.",
             "horizonte": "semana"
           },
           {
             "id": "M5-05",
-            "tipo": "oportunidad",
-            "title": "VIX en 18.15: regimen normal favorece breakouts",
-            "desc": "El VIX bajo desde 20.38 a 18.15, confirmando transicion a regimen de volatilidad normal. Este entorno es optimo para estrategias de breakout como la del bot: los movimientos post-ruptura del canal de 20 barras tienden a ser mas sostenidos y con menor ruido cuando el VIX esta entre 15 y 20. Accion: mantener parametros actuales del bot para XAUUSD. Si el VIX sube sobre 22, reevaluar reduccion de tamano de posicion en todos los instrumentos.",
-            "horizonte": "48h"
+            "tipo": "neutral",
+            "title": "Curva de Rendimientos Plana: Contexto Macro Estable",
+            "desc": "El spread T10Y-T2Y es de apenas 0.17 puntos (curva plana). Esto indica que el mercado no anticipa recesión inminente ni aceleración inflacionaria agresiva, lo que es un entorno neutral para metales preciosos. El Core PCE de esta semana (publicado el 23-dic, forecast 0.2%) y el GDP final del Q (4.3%) ya fueron absorbidos por el mercado sin movimientos disruptivos. No se requiere acción sobre el bot por estos datos, pero confirman que el régimen macro no cambiará bruscamente esta semana.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "Curva de rendimientos plana: contexto macro estable",
-            "desc": "El spread T10Y-T2Y es de solo 0.18 puntos (curva plana), con T10Y en 4.90% y T2Y en 4.71%. Una curva plana indica que el mercado no anticipa ni aceleracion economica ni recesion inminente, lo que reduce el riesgo de movimientos macro abruptos en XAUUSD y XAGUSD derivados de reposicionamiento de bonos. Este contexto es neutro para el bot: no genera accion inmediata, pero confirma que el regimen de baja volatilidad macro puede mantenerse en el corto plazo. Revisar si el spread invierte o supera 0.40 como umbral de cambio de regimen.",
+            "title": "VIX en 14.94: Régimen Favorable para la Estrategia",
+            "desc": "El VIX bajó de 15.68 a 14.94, confirmando régimen de calma en renta variable. Históricamente, VIX por debajo de 16 favorece estrategias de breakout en canales porque los movimientos son más limpios y menos ruidosos en mercados de riesgo. Esto es positivo para XAUUSD y XAGUSD cuando el bot opere fuera del periodo de baja liquidez navideña. No se requiere ajuste por este factor, pero el régimen debe monitorearse: si el VIX sube por encima de 20 tras la reapertura del 26-dic, revisar umbrales del circuit breaker de drawdown diario.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-18T16:40:43Z",
+        "last_updated": "2026-12-24T17:37:44Z",
         "macro_snapshot": {
           "vix": {
-            "value": 18.15,
-            "prev": 20.38,
-            "change": -2.23,
-            "regime": "normal"
+            "value": 14.94,
+            "prev": 15.68,
+            "change": -0.74,
+            "regime": "calm"
           },
           "fear_greed_crypto": {
-            "value": 10,
+            "value": 13,
             "label": "Extreme Fear",
-            "prev": 8
+            "prev": 10
           },
           "fear_greed_equities": null,
           "high_impact_events": [
             {
-              "event": "CPI m/m",
+              "event": "GDP m/m",
               "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.4%",
-              "previous": "0.2%"
+              "forecast": "0.2%",
+              "previous": "-0.3%"
             },
             {
-              "event": "Median CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "2.1%",
-              "previous": "2.0%"
-            },
-            {
-              "event": "Trimmed CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "1.9%",
-              "previous": "1.8%"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "time": "",
-              "forecast": "4.6%",
-              "previous": "4.6%"
-            },
-            {
-              "event": "Core PPI m/m",
+              "event": "Core PCE Price Index m/m",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
               "forecast": "0.2%",
               "previous": "0.3%"
             },
             {
-              "event": "PPI m/m",
+              "event": "Final GDP q/q",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.3%"
+              "forecast": "4.3%",
+              "previous": "4.3%"
             },
             {
-              "event": "CPI y/y",
-              "currency": "GBP",
-              "date": "2026-12-16T02:00:00-05:00",
+              "event": "BOJ Gov Ueda Speaks",
+              "currency": "JPY",
+              "date": "2026-12-23T22:44:00-05:00",
               "time": "",
-              "forecast": "3.7%",
-              "previous": "3.6%"
-            },
-            {
-              "event": "Core Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.6%"
-            },
-            {
-              "event": "Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "0.0%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "GDP q/q",
-              "currency": "NZD",
-              "date": "2026-12-16T16:45:00-05:00",
-              "time": "",
-              "forecast": "0.5%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "Employment Change",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "21.5K",
-              "previous": "-43.5K"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "4.9%",
-              "previous": "4.9%"
+              "forecast": "",
+              "previous": ""
             }
           ],
           "fred": {
             "dxy": {
-              "value": 125.16,
-              "date": "2026-12-11"
+              "value": 125.88,
+              "date": "2026-12-18"
             },
             "t10y": {
-              "value": 4.9,
-              "date": "2026-12-16"
+              "value": 5.02,
+              "date": "2026-12-22"
             },
             "t2y": {
-              "value": 4.71,
-              "date": "2026-12-16"
+              "value": 4.85,
+              "date": "2026-12-22"
             },
             "yield_spread": {
-              "value": 0.18,
-              "date": "2026-12-17"
+              "value": 0.17,
+              "date": "2026-12-23"
             },
             "curve_regime": "flat"
           },
@@ -520,11 +456,11 @@
           "ecb": null,
           "cot": {
             "EUR": {
-              "net": -114868,
-              "long": 192126,
-              "short": 306994,
+              "net": -125342,
+              "long": 180505,
+              "short": 305847,
               "bias": "bearish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "GBP": {
               "net": -20847,
@@ -534,23 +470,23 @@
               "date": "2022-02-01"
             },
             "JPY": {
-              "net": 14330,
-              "long": 163986,
-              "short": 149656,
+              "net": 18608,
+              "long": 166533,
+              "short": 147925,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "XAU": {
-              "net": 166405,
-              "long": 211940,
-              "short": 45535,
+              "net": 169492,
+              "long": 213044,
+              "short": 43552,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             }
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-18T16:40:43Z"
+          "fetched_at": "2026-12-24T17:37:44Z"
         }
       },
       "versions": [
@@ -968,179 +904,115 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Entorno mixto para el bot: VIX en zona normal favorece la reversión a la media en índices y metales, pero el miedo extremo en cripto y el DXY en máximos históricos (125.16) exigen gestión activa de correlaciones y pausa táctica en activos sensibles al dólar.",
+        "resumen": "Entorno de baja volatilidad (VIX 14.94) favorece la reversión a la media, pero el miedo extremo en cripto, el DXY en máximos históricos y la curva de rendimientos plana con T10Y al 5.02% exigen cautela selectiva por clase de activo.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "Cripto en Miedo Extremo: pausar señales crypto",
-            "desc": "El índice Fear & Greed cripto marca 10 (Miedo Extremo), nivel históricamente asociado a movimientos bruscos y spreads elevados en BTC y altcoins. El sistema de canal Fibonacci asume reversión ordenada a la media, pero en capitulaciones extremas el precio puede ignorar niveles de Fibonacci durante horas. Acción inmediata: suspender entradas en todos los pares cripto del bot hasta que el índice supere 20 o se confirme estabilización intradía en M3. Revisar el circuit breaker diario para cripto y asegurarte de que el filtro de spread está activo.",
+            "title": "DXY en 125.88: riesgo extremo en pares forex",
+            "desc": "El índice del dólar cotiza en niveles históricamente elevados (125.88). Para cualquier par forex que opere el bot (EUR, GBP, JPY cruzados vs USD), la presión alcista estructural del dólar puede invalidar señales de reversión a la media en timeframes cortos. Revisar manualmente si el bot tiene posiciones abiertas en instrumentos forex y considerar reducir el tamaño de lote al 50% hasta que el DXY muestre corrección. El posicionamiento CFTC confirma sesgo bajista en EUR (neto -125.342 contratos) y GBP (neto -20.847), alineado con esta fortaleza del dólar.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "DXY en 125.16: riesgo en pares forex y metales",
-            "desc": "El dólar está en niveles extraordinariamente altos (DXY 125.16), lo que presiona estructuralmente a pares como EURUSD, GBPUSD y al oro. El posicionamiento CFTC confirma sesgo bajista masivo en EUR (neto -114.868 contratos) y GBP (neto -20.847). En este entorno, las señales de compra en estos instrumentos tienen menor probabilidad de completar la reversión al canal medio. Acción: reducir el tamaño de posición un 30-50% en señales long de EUR y GBP, y no operar contra la tendencia estructural del dólar sin confirmación Smart Money muy clara.",
+            "title": "Miedo extremo en cripto: evitar señales largas BTC",
+            "desc": "El índice Fear & Greed cripto marca 13 (Miedo Extremo), subiendo ligeramente desde 10. En estrategias de reversión a la media, el miedo extremo puede generar señales de compra prematuras que continúan bajando antes de recuperarse. Para los símbolos cripto del portafolio, desactivar temporalmente las señales de entrada LONG o reducir el take-profit al 50% del objetivo habitual. Mantener activas las señales SHORT o de venta en rebotes. Revisar diariamente hasta que el índice supere 25.",
             "horizonte": "now"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "Retail Sales y CPI UK hoy: pausar durante datos",
-            "desc": "Hoy 18-dic (referencia semana) hay datos de alta importancia ya publicados o próximos: CPI UK y/y (3.7% esperado vs 3.6% previo) y Core Retail Sales USD (-0.1% esperado). Estos eventos generan picos de volatilidad de 1-5 minutos que distorsionan los canales Fibonacci en M3 y pueden activar señales falsas. Acción: pausar el bot manualmente 5 minutos antes y 10 minutos después de cada publicación. Verificar que el filtro de spread esté bloqueando entradas durante los picos. Revisar también el evento de Employment Change AUD del 16-dic si hay posiciones abiertas en AUD.",
-            "horizonte": "24h"
+            "title": "T10Y al 5.02%: presión sobre índices bursátiles",
+            "desc": "El rendimiento del bono a 10 años en 5.02% con curva plana (spread 0.17%) representa un costo de oportunidad elevado frente a la renta variable. Para los índices del portafolio (US30 y otros), las reversiones alcistas pueden ser más débiles o efímeras. Se recomienda aplicar un filtro adicional: solo tomar señales LONG en índices si el precio está al menos 1.5 desviaciones estándar por debajo del canal Fibonacci, y reducir el tamaño de posición un 30% en lados largos de índices esta semana.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-04",
             "tipo": "oportunidad",
-            "title": "VIX en zona normal: condiciones ideales para índices",
-            "desc": "El VIX cayó de 20.38 a 18.15, confirmando régimen de volatilidad normal. Este es el entorno óptimo para la estrategia de reversión a la media con canales Fibonacci: oscilaciones predecibles, spreads controlados y menor riesgo de ruptura de canal. Oportunidad concreta: incrementar la actividad del bot en US30, NAS100 y SPX (dentro de los límites del control de correlación por clase de activo). El backtest mostró WR superior al 65% en este régimen. Verificar que el circuit breaker semanal tiene margen disponible antes de aumentar frecuencia.",
-            "horizonte": "24h"
+            "title": "VIX en 14.94: condición óptima para la estrategia",
+            "desc": "El VIX cayó de 15.68 a 14.94, confirmando régimen de calma. Este entorno es históricamente favorable para estrategias de reversión a la media en M3, ya que los movimientos de precio son más predecibles y los canales Fibonacci mantienen su validez estadística. Mantener el bot operando con parámetros estándar en instrumentos no cripto y no forex de alta exposición USD. Se espera que el régimen de baja volatilidad se extienda dada la ausencia de eventos de alto impacto programados hasta fin de año.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "Oro con COT alcista: señales long favorecidas",
-            "desc": "El posicionamiento institucional en XAU es fuertemente alcista (neto +166.405 contratos, longs 211.940 vs shorts 45.535). Esto alinea el flujo institucional con señales de compra desde el canal Fibonacci inferior en oro. Cuando el bot genere una señal long en XAUUSD con confirmación Smart Money en M3, el contexto estructural respalda mayor convicción. Acción: en señales long de XAU, operar el tamaño normal o hasta un 20% mayor si el spread está dentro del filtro. Mantener vigilancia porque el DXY alto puede limitar el upside en dólares.",
+            "title": "Oro con COT alcista: sesgo largo favorecido",
+            "desc": "El posicionamiento institucional en XAU muestra neto alcista de +169.492 contratos (longs 213.044 vs shorts 43.552). Esto alinea el flujo institucional con señales de compra en reversiones dentro del canal Fibonacci del oro. Para XAUUSD o instrumento equivalente en el portafolio, priorizar señales LONG sobre señales SHORT. Considerar permitir que el take-profit corra hasta el límite superior del canal cuando la señal Smart Money confirme dirección alcista.",
             "horizonte": "48h"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "Curva de rendimientos plana: contexto macro estable",
-            "desc": "El spread T10Y-T2Y es de solo 0.18 puntos (curva plana), con T10Y en 4.9% y T2Y en 4.71%. Este régimen indica que el mercado no anticipa recesión inminente ni aceleración de crecimiento, lo que reduce la probabilidad de movimientos macro explosivos en índices y pares USD. Para el bot, esto es contexto favorable para operatoria de rango en M3. Sin acción inmediata requerida. Continuar monitoreando si el spread se invierte nuevamente, lo que señalaría mayor incertidumbre y justificaría reducir exposición en US30.",
+            "title": "Semana corta: liquidez reducida por navidad",
+            "desc": "Con fecha 24 de diciembre de 2026, los mercados operan en modo de baja liquidez por las festividades navideñas. Los spreads pueden ampliarse puntualmente, activando el filtro de spread del bot y reduciendo el número de trades ejecutados. No es necesario intervención manual, ya que el sistema tiene control de spread integrado. Sin embargo, se recomienda verificar que el circuit breaker diario esté activo y que los umbrales de spread estén configurados para las condiciones actuales. Los eventos macro de alto impacto de esta semana ya ocurrieron el 23 de diciembre.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-18T16:40:43Z",
+        "last_updated": "2026-12-24T17:37:44Z",
         "macro_snapshot": {
           "vix": {
-            "value": 18.15,
-            "prev": 20.38,
-            "change": -2.23,
-            "regime": "normal"
+            "value": 14.94,
+            "prev": 15.68,
+            "change": -0.74,
+            "regime": "calm"
           },
           "fear_greed_crypto": {
-            "value": 10,
+            "value": 13,
             "label": "Extreme Fear",
-            "prev": 8
+            "prev": 10
           },
           "fear_greed_equities": null,
           "high_impact_events": [
             {
-              "event": "CPI m/m",
+              "event": "GDP m/m",
               "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.4%",
-              "previous": "0.2%"
+              "forecast": "0.2%",
+              "previous": "-0.3%"
             },
             {
-              "event": "Median CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "2.1%",
-              "previous": "2.0%"
-            },
-            {
-              "event": "Trimmed CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "1.9%",
-              "previous": "1.8%"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "time": "",
-              "forecast": "4.6%",
-              "previous": "4.6%"
-            },
-            {
-              "event": "Core PPI m/m",
+              "event": "Core PCE Price Index m/m",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
               "forecast": "0.2%",
               "previous": "0.3%"
             },
             {
-              "event": "PPI m/m",
+              "event": "Final GDP q/q",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.3%"
+              "forecast": "4.3%",
+              "previous": "4.3%"
             },
             {
-              "event": "CPI y/y",
-              "currency": "GBP",
-              "date": "2026-12-16T02:00:00-05:00",
+              "event": "BOJ Gov Ueda Speaks",
+              "currency": "JPY",
+              "date": "2026-12-23T22:44:00-05:00",
               "time": "",
-              "forecast": "3.7%",
-              "previous": "3.6%"
-            },
-            {
-              "event": "Core Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.6%"
-            },
-            {
-              "event": "Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "0.0%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "GDP q/q",
-              "currency": "NZD",
-              "date": "2026-12-16T16:45:00-05:00",
-              "time": "",
-              "forecast": "0.5%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "Employment Change",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "21.5K",
-              "previous": "-43.5K"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "4.9%",
-              "previous": "4.9%"
+              "forecast": "",
+              "previous": ""
             }
           ],
           "fred": {
             "dxy": {
-              "value": 125.16,
-              "date": "2026-12-11"
+              "value": 125.88,
+              "date": "2026-12-18"
             },
             "t10y": {
-              "value": 4.9,
-              "date": "2026-12-16"
+              "value": 5.02,
+              "date": "2026-12-22"
             },
             "t2y": {
-              "value": 4.71,
-              "date": "2026-12-16"
+              "value": 4.85,
+              "date": "2026-12-22"
             },
             "yield_spread": {
-              "value": 0.18,
-              "date": "2026-12-17"
+              "value": 0.17,
+              "date": "2026-12-23"
             },
             "curve_regime": "flat"
           },
@@ -1157,11 +1029,11 @@
           "ecb": null,
           "cot": {
             "EUR": {
-              "net": -114868,
-              "long": 192126,
-              "short": 306994,
+              "net": -125342,
+              "long": 180505,
+              "short": 305847,
               "bias": "bearish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "GBP": {
               "net": -20847,
@@ -1171,23 +1043,23 @@
               "date": "2022-02-01"
             },
             "JPY": {
-              "net": 14330,
-              "long": 163986,
-              "short": 149656,
+              "net": 18608,
+              "long": 166533,
+              "short": 147925,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "XAU": {
-              "net": 166405,
-              "long": 211940,
-              "short": 45535,
+              "net": 169492,
+              "long": 213044,
+              "short": 43552,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             }
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-18T16:40:43Z"
+          "fetched_at": "2026-12-24T17:37:44Z"
         }
       }
     },
@@ -1617,179 +1489,115 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Semana de alta densidad de eventos macro ya mayormente transcurridos, VIX en zona normal-baja, DXY en máximos históricos y posicionamiento COT alcista en XAU favorecen selectivamente a XAGUSD, aunque los resultados negativos del backtest exigen operar con tamaño reducido y stops estrictos.",
+        "resumen": "Mercado en régimen de calma (VIX 14.94) con DXY en máximos históricos cerca de 126 y yields elevados; los índices europeos del bot operan en contexto macro desafiante mientras el oro mantiene posicionamiento institucional alcista pero con backtest mayoritariamente negativo que exige máxima cautela operativa.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "DXY en 125 impacta XAUUSD y XAGUSD",
-            "desc": "El índice del dólar cotiza en 125.16, nivel históricamente elevado que presiona los metales preciosos cotizados en USD. Para XAUUSD y XAGUSD, las señales de compra del bot (rebote desde BB inferior con RSI sobrevendido) tienen mayor probabilidad de fallo cuando el dólar está en tendencia alcista fuerte. Verificar que el filtro H4 EMA(200) esté en modo bajista antes de permitir longs en ambos metales; considerar reducir el tamaño de posición un 30-50% respecto al nominal habitual hasta que el DXY muestre reversión.",
+            "title": "Semana corta navideña: liquidez extremadamente reducida",
+            "desc": "Hoy 24 de diciembre y el 25 los mercados europeos y estadounidenses cierran anticipadamente o permanecen cerrados. NETH25, SE30 e IT40 tendrán spreads ampliados y profundidad de mercado mínima. El bot opera en M5 con reversión a la media: las señales falsas se multiplican en baja liquidez. Acción inmediata: pausar el bot en todos los instrumentos hasta el lunes 28 de diciembre o verificar que el broker ICMarkets confirme horarios y spreads normales antes de reactivar.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausar índices europeos",
-            "desc": "Core Retail Sales m/m (USD, prev +0.6%, forecast -0.1%) y Retail Sales m/m se publican hoy 2026-12-16 a las 08:30 ET (13:30 UTC). Un dato muy por debajo del consenso puede generar spikes de volatilidad en NETH25, SE30 e IT40 en M5. Pausar el bot en los tres índices europeos desde 13:15 UTC hasta 14:00 UTC para evitar entradas en spreads ampliados y velas falsas que invalidan las señales RSI+BB.",
-            "horizonte": "now"
+            "title": "DXY en 125.88 y T10Y al 5.02%: presión extrema sobre índices",
+            "desc": "El dólar en máximos históricos y el bono a 10 años al 5.02% con curva prácticamente plana (spread 0.17%) representan un entorno de endurecimiento financiero que comprime las valoraciones de renta variable. NETH25, SE30 e IT40 ya presentan retorno negativo en backtest; en este contexto macro, los rebotes de reversión a la media tienen menor probabilidad de completarse. Acción: si el bot se reactiva esta semana, reducir el tamaño de posición al 50% en los tres índices europeos hasta que el T10Y retroceda por debajo del 4.80%.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "Backtest con resultados negativos: riesgo operativo elevado",
-            "desc": "4 de 5 instrumentos muestran retorno total negativo en backtest ejecutado sin costos reales. En condiciones live con spread, slippage y comisión de ICMarkets, el rendimiento esperado es materialmente peor. Win rate global estimado de 25-48% combinado con drawdowns superiores al objetivo del 10% indica que el bot no debe operar con riesgo pleno. Limitar exposición total simultánea a un máximo de 2 instrumentos activos y reducir el lote a no más del 0.5% del capital por operación hasta validar performance en cuenta demo o con micro-lotes.",
-            "horizonte": "semana"
+            "title": "Eventos macro ya publicados: revisar impacto rezagado en XAUUSD",
+            "desc": "El Core PCE m/m del 23 de diciembre salió con pronóstico 0.2% (anterior 0.3%), y el GDP final USD confirmó 4.3%. Un PCE en línea o por debajo del consenso es moderadamente dovish para el dólar, pero con DXY en 125.88 el mercado no reaccionó con caída significativa del dólar. XAUUSD puede seguir presionado a la baja a pesar del COT alcista. Verificar el filtro H4 EMA(200) en XAUUSD antes de permitir señales largas; si el precio cotiza por debajo de la EMA(200) H4, el bot no debe abrir posiciones long según su propia lógica de filtro de tendencia.",
+            "horizonte": "24h"
           },
           {
             "id": "M5-04",
             "tipo": "oportunidad",
-            "title": "COT alcista en XAU favorece XAGUSD largo",
-            "desc": "El posicionamiento neto no-comercial en XAU es +166.405 contratos (bias alcista confirmado al 2026-12-14). XAGUSD es el único instrumento con resultado levemente positivo y dentro del drawdown objetivo en backtest. Cuando el bot genere señal de compra en XAGUSD con RSI sobrevendido en M5, confirmación de setup en M30 y precio por encima de EMA(200) en H4, esta es la configuración de mayor calidad disponible esta semana. Priorizar este instrumento sobre los índices europeos.",
-            "horizonte": "48h"
+            "title": "COT: posicionamiento institucional alcista en XAUUSD sólido",
+            "desc": "Los especulativos netos en oro suman 169.492 contratos long (long 213K vs short 44K), el sesgo institucional más robusto del reporte CFTC al 21 de diciembre. XAGUSD fue el único instrumento con resultado positivo en el backtest y el oro muestra respaldo estructural similar. Cuando el bot se reactive tras la semana navideña, priorizar señales de reversión alcista en XAUUSD y XAGUSD siempre que el precio esté por encima de la EMA(200) en H4 y el RSI marque sobreventa en M5. Este es el setup con mayor confluencia macro disponible.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-05",
             "tipo": "neutral",
-            "title": "VIX en 18.15: régimen favorable para reversión",
-            "desc": "El VIX cayó de 20.38 a 18.15 (-2.23), situándose en zona normal. Estrategias de reversión a la media como RSI+BB tienden a funcionar mejor con VIX entre 15 y 22, donde los mercados oscilan sin tendencia explosiva. La condición actual es técnicamente favorable para el tipo de señales del bot, aunque esto no compensa las limitaciones estructurales del backtest. Mantener este dato como contexto positivo pero no aumentar tamaño de posición basándose solo en él.",
-            "horizonte": "24h"
+            "title": "VIX en 14.94: régimen calmo favorece estrategia en teoría",
+            "desc": "El VIX bajó de 15.68 a 14.94, confirmando régimen de baja volatilidad implícita en renta variable. En teoría, la baja volatilidad favorece estrategias de reversión a la media como RSI+BB. Sin embargo, el contexto navideño de liquidez reducida puede generar movimientos erráticos en M5 que el VIX no captura. Este dato es positivo para cuando el mercado retome actividad normal la semana del 28 de diciembre; hasta entonces, no cambiar configuración del bot basándose solo en este indicador.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "Curva de rendimientos plana: riesgo latente en índices",
-            "desc": "El spread T10Y-T2Y es de solo 0.18 puntos con curva en régimen plano. Históricamente, una curva plana o invertida precede periodos de mayor incertidumbre macroeconómica que pueden generar movimientos direccionales sostenidos en NETH25, SE30 e IT40, desfavorables para estrategias de reversión a la media. Monitorear si el spread se amplía (señal de mejora) o se invierte de nuevo (señal de cautela adicional). Por ahora, considerar NETH25, SE30 e IT40 como instrumentos de baja prioridad esta semana.",
+            "title": "COT EUR e índices: sesgo bajista institucional en euros",
+            "desc": "Los especulativos netos en EUR muestran -125.342 contratos (bearish), consistente con el DXY en 125.88. Aunque el bot no opera pares forex directamente, este dato refuerza el contexto de dólar fuerte que presiona a los índices europeos denominados en sus divisas locales (NETH25 en EUR, SE30 en SEK, IT40 en EUR). Un euro débil puede reducir atractivo de activos europeos para flujos globales, añadiendo presión bajista estructural adicional a los índices que el bot opera. Considerar este sesgo como filtro direccional adicional al revisar las señales de reversión alcista en índices.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-18T16:40:43Z",
+        "last_updated": "2026-12-24T17:37:44Z",
         "macro_snapshot": {
           "vix": {
-            "value": 18.15,
-            "prev": 20.38,
-            "change": -2.23,
-            "regime": "normal"
+            "value": 14.94,
+            "prev": 15.68,
+            "change": -0.74,
+            "regime": "calm"
           },
           "fear_greed_crypto": {
-            "value": 10,
+            "value": 13,
             "label": "Extreme Fear",
-            "prev": 8
+            "prev": 10
           },
           "fear_greed_equities": null,
           "high_impact_events": [
             {
-              "event": "CPI m/m",
+              "event": "GDP m/m",
               "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.4%",
-              "previous": "0.2%"
+              "forecast": "0.2%",
+              "previous": "-0.3%"
             },
             {
-              "event": "Median CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "2.1%",
-              "previous": "2.0%"
-            },
-            {
-              "event": "Trimmed CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "1.9%",
-              "previous": "1.8%"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "time": "",
-              "forecast": "4.6%",
-              "previous": "4.6%"
-            },
-            {
-              "event": "Core PPI m/m",
+              "event": "Core PCE Price Index m/m",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
               "forecast": "0.2%",
               "previous": "0.3%"
             },
             {
-              "event": "PPI m/m",
+              "event": "Final GDP q/q",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.3%"
+              "forecast": "4.3%",
+              "previous": "4.3%"
             },
             {
-              "event": "CPI y/y",
-              "currency": "GBP",
-              "date": "2026-12-16T02:00:00-05:00",
+              "event": "BOJ Gov Ueda Speaks",
+              "currency": "JPY",
+              "date": "2026-12-23T22:44:00-05:00",
               "time": "",
-              "forecast": "3.7%",
-              "previous": "3.6%"
-            },
-            {
-              "event": "Core Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.6%"
-            },
-            {
-              "event": "Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "0.0%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "GDP q/q",
-              "currency": "NZD",
-              "date": "2026-12-16T16:45:00-05:00",
-              "time": "",
-              "forecast": "0.5%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "Employment Change",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "21.5K",
-              "previous": "-43.5K"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "4.9%",
-              "previous": "4.9%"
+              "forecast": "",
+              "previous": ""
             }
           ],
           "fred": {
             "dxy": {
-              "value": 125.16,
-              "date": "2026-12-11"
+              "value": 125.88,
+              "date": "2026-12-18"
             },
             "t10y": {
-              "value": 4.9,
-              "date": "2026-12-16"
+              "value": 5.02,
+              "date": "2026-12-22"
             },
             "t2y": {
-              "value": 4.71,
-              "date": "2026-12-16"
+              "value": 4.85,
+              "date": "2026-12-22"
             },
             "yield_spread": {
-              "value": 0.18,
-              "date": "2026-12-17"
+              "value": 0.17,
+              "date": "2026-12-23"
             },
             "curve_regime": "flat"
           },
@@ -1806,11 +1614,11 @@
           "ecb": null,
           "cot": {
             "EUR": {
-              "net": -114868,
-              "long": 192126,
-              "short": 306994,
+              "net": -125342,
+              "long": 180505,
+              "short": 305847,
               "bias": "bearish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "GBP": {
               "net": -20847,
@@ -1820,23 +1628,23 @@
               "date": "2022-02-01"
             },
             "JPY": {
-              "net": 14330,
-              "long": 163986,
-              "short": 149656,
+              "net": 18608,
+              "long": 166533,
+              "short": 147925,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "XAU": {
-              "net": 166405,
-              "long": 211940,
-              "short": 45535,
+              "net": 169492,
+              "long": 213044,
+              "short": 43552,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             }
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-18T16:40:43Z"
+          "fetched_at": "2026-12-24T17:37:44Z"
         }
       }
     },
@@ -2127,179 +1935,115 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Volatilidad normalizada favorece la estrategia, pero el DXY en máximos históricos, el miedo extremo en cripto y eventos macro ya ejecutados esta semana exigen filtros estrictos por instrumento.",
+        "resumen": "Semana navideña con liquidez reducida, DXY en máximos históricos y cripto en pánico extremo; condiciones mixtas para la estrategia Liquidity Candle en M15.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "DXY en 125.16: pares USD en zona extrema",
-            "desc": "El índice del dólar cotiza en 125.16, nivel históricamente alto que comprime los rangos de pares como EURUSD y GBPUSD. Las velas de liquidez (Liquidity Candle) en estos pares pueden generar señales con menor continuación por la presencia de stops acumulados en zonas de resistencia macro. Reduce el tamaño de posición un 30% en cruces USD hasta que el DXY muestre corrección sostenida por debajo de 123.50.",
+            "title": "Liquidez reducida por cierre de mercados navideños",
+            "desc": "Hoy 24 de diciembre y el 25 los mercados operan con volumen mínimo o cerrados. Las velas de liquidez M15 en estas condiciones generan señales espurias con rangos distorsionados que no reflejan movimientos institucionales reales. Pausa el bot desde ahora hasta la reapertura normal el 26 de diciembre para evitar entradas con edge negativo.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "Cripto en Miedo Extremo: evitar BTC/ETH",
-            "desc": "El índice Fear and Greed de cripto marca 10 (Miedo Extremo), subiendo ligeramente desde 8. En este régimen las velas de liquidez en BTC/ETH tienden a ser falsas rupturas seguidas de continuación bajista, lo que destruye el edge del Fibonacci 1.18/-0.18. Pausa órdenes límite en instrumentos cripto hasta que el índice supere 25. Monitorea diariamente antes de reactivar.",
-            "horizonte": "now"
+            "title": "DXY en 125.88: USD en zona de fuerza extrema",
+            "desc": "El DXY cotiza en 125.88, nivel históricamente elevado, con la curva de rendimientos prácticamente plana (spread 10Y-2Y de solo 0.17 pb). En pares como EURUSD y GBPUSD esto implica tendencia bajista estructural muy pronunciada. Los niveles Fibonacci 1.18/-0.18 calculados sobre ATR diario pueden quedar fuera de rango de reversión en este entorno. Revisa que los ATR de referencia sean recientes y ajusta el tamaño de rango mínimo de la vela de liquidez al alza en un 10-15% para filtrar señales contra tendencia en pares USD.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "COT EUR y GBP: sesgo bajista institucional",
-            "desc": "Especuladores netos en EUR: -114,868 contratos (bearish). GBP neto: -20,847 (bearish). Esto implica que las señales de compra (extensión Fibonacci hacia arriba) en EURUSD y GBPUSD tienen viento en contra institucional. Opera únicamente señales en dirección bajista (sell limits en extensión 1.18 sobre la vela de liquidez) en estos pares. Ignora señales de compra esta semana.",
-            "horizonte": "semana"
+            "title": "Cripto Fear & Greed en 13: pánico extremo activo",
+            "desc": "El índice de miedo cripto está en 13 (pánico extremo), subiendo levemente desde 10. Si el bot opera pares cripto en MT5 (BTCUSD, ETHUSD), las velas de liquidez en este entorno suelen generar breakouts falsos con alta frecuencia porque los movimientos son impulsados por capitulación retail, no por liquidez institucional. Desactiva instrumentos cripto hasta que el índice supere 25, o reduce el tamaño de posición al 50% del nominal habitual.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-04",
-            "tipo": "alerta",
-            "title": "Curva plana y T10Y en 4.90%: riesgo en índices",
-            "desc": "El spread 10Y-2Y es de apenas 0.18 puntos (curva plana) con el T10Y en 4.90%. Este entorno eleva el costo de capital y presiona valuaciones en NAS100 y SPX. Las velas de liquidez en índices durante sesiones de baja liquidez (apertura europea o cierre asiático M15) pueden tener rangos distorsionados. Verifica que el ATR diario del instrumento sea mayor a su media de 10 días antes de activar órdenes.",
+            "tipo": "oportunidad",
+            "title": "COT JPY bullish: sesgo largo en USDJPY favorable",
+            "desc": "Los especuladores no comerciales tienen posicionamiento neto largo en JPY de 18,608 contratos con 166,533 longs vs 147,925 shorts. Combinado con el DXY fuerte, esto sugiere compresión en USDJPY que puede generar velas de liquidez claras al resolverse. Cuando el mercado reabra el 26 de diciembre, prioriza USDJPY en la lista de instrumentos del bot y verifica que el ATR diario sea suficiente para superar el umbral del 25%.",
             "horizonte": "48h"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "JPY COT bullish: USDJPY con sesgo bajista",
-            "desc": "Especuladores netos en JPY: +14,330 contratos (bullish para el yen, bearish para USDJPY). Combinado con el DXY alto, el recorrido bajista en USDJPY tiene respaldo institucional. Las velas de liquidez bajistas en USDJPY M15 que superen el 25% del ATR diario son candidatas prioritarias. Coloca sell limits en extensión Fibonacci 1.18 con confianza incrementada. Puedes operar con tamaño estándar sin reducción.",
-            "horizonte": "semana"
+            "title": "COT XAU neto largo: oro con sesgo alcista institucional",
+            "desc": "El posicionamiento institucional en oro es 169,492 contratos netos largos (213,044 longs vs 43,552 shorts), el sesgo más pronunciado de los activos reportados esta semana. El oro tiende a generar velas de liquidez con extensiones Fibonacci limpias en contextos de acumulación institucional. Con el VIX en 14.94 y régimen calmado, las extensiones 1.18 en XAUUSD tienen mayor probabilidad de completarse dentro del expiry de 90 minutos. Mantén XAUUSD activo en el bot con prioridad alta tras la reapertura del 26.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "VIX en 18.15: régimen normal activo",
-            "desc": "El VIX cayó de 20.38 a 18.15, confirmando régimen normal. Este nivel es óptimo para la estrategia Liquidity Candle v3: suficiente volatilidad para generar velas con rango mayor o igual al 25% del ATR diario, sin el ruido excesivo de VIX mayor a 25 que dispara falsas señales. No se requieren ajustes por volatilidad en forex e índices. Mantén expiry de 90 minutos y parámetros actuales.",
-            "horizonte": "now"
+            "title": "VIX en 14.94: régimen calmado post-reapertura",
+            "desc": "El VIX bajó de 15.68 a 14.94, confirmando régimen de baja volatilidad implícita en renta variable. Para la estrategia Liquidity Candle en M15, esto es condición neutra: los rangos ATR diarios serán moderados, lo que hace que el filtro del 25% sea alcanzable pero no trivial. El riesgo es que los expiry de 90 minutos sean insuficientes si el mercado se mueve lentamente. Considera ampliar el expiry a 120 minutos durante la semana del 26-31 de diciembre para compensar la menor velocidad de los movimientos.",
+            "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-18T16:40:43Z",
+        "last_updated": "2026-12-24T17:37:44Z",
         "macro_snapshot": {
           "vix": {
-            "value": 18.15,
-            "prev": 20.38,
-            "change": -2.23,
-            "regime": "normal"
+            "value": 14.94,
+            "prev": 15.68,
+            "change": -0.74,
+            "regime": "calm"
           },
           "fear_greed_crypto": {
-            "value": 10,
+            "value": 13,
             "label": "Extreme Fear",
-            "prev": 8
+            "prev": 10
           },
           "fear_greed_equities": null,
           "high_impact_events": [
             {
-              "event": "CPI m/m",
+              "event": "GDP m/m",
               "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.4%",
-              "previous": "0.2%"
+              "forecast": "0.2%",
+              "previous": "-0.3%"
             },
             {
-              "event": "Median CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "2.1%",
-              "previous": "2.0%"
-            },
-            {
-              "event": "Trimmed CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "1.9%",
-              "previous": "1.8%"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "time": "",
-              "forecast": "4.6%",
-              "previous": "4.6%"
-            },
-            {
-              "event": "Core PPI m/m",
+              "event": "Core PCE Price Index m/m",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
               "forecast": "0.2%",
               "previous": "0.3%"
             },
             {
-              "event": "PPI m/m",
+              "event": "Final GDP q/q",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.3%"
+              "forecast": "4.3%",
+              "previous": "4.3%"
             },
             {
-              "event": "CPI y/y",
-              "currency": "GBP",
-              "date": "2026-12-16T02:00:00-05:00",
+              "event": "BOJ Gov Ueda Speaks",
+              "currency": "JPY",
+              "date": "2026-12-23T22:44:00-05:00",
               "time": "",
-              "forecast": "3.7%",
-              "previous": "3.6%"
-            },
-            {
-              "event": "Core Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.6%"
-            },
-            {
-              "event": "Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "0.0%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "GDP q/q",
-              "currency": "NZD",
-              "date": "2026-12-16T16:45:00-05:00",
-              "time": "",
-              "forecast": "0.5%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "Employment Change",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "21.5K",
-              "previous": "-43.5K"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "4.9%",
-              "previous": "4.9%"
+              "forecast": "",
+              "previous": ""
             }
           ],
           "fred": {
             "dxy": {
-              "value": 125.16,
-              "date": "2026-12-11"
+              "value": 125.88,
+              "date": "2026-12-18"
             },
             "t10y": {
-              "value": 4.9,
-              "date": "2026-12-16"
+              "value": 5.02,
+              "date": "2026-12-22"
             },
             "t2y": {
-              "value": 4.71,
-              "date": "2026-12-16"
+              "value": 4.85,
+              "date": "2026-12-22"
             },
             "yield_spread": {
-              "value": 0.18,
-              "date": "2026-12-17"
+              "value": 0.17,
+              "date": "2026-12-23"
             },
             "curve_regime": "flat"
           },
@@ -2316,11 +2060,11 @@
           "ecb": null,
           "cot": {
             "EUR": {
-              "net": -114868,
-              "long": 192126,
-              "short": 306994,
+              "net": -125342,
+              "long": 180505,
+              "short": 305847,
               "bias": "bearish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "GBP": {
               "net": -20847,
@@ -2330,23 +2074,23 @@
               "date": "2022-02-01"
             },
             "JPY": {
-              "net": 14330,
-              "long": 163986,
-              "short": 149656,
+              "net": 18608,
+              "long": 166533,
+              "short": 147925,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "XAU": {
-              "net": 166405,
-              "long": 211940,
-              "short": 45535,
+              "net": 169492,
+              "long": 213044,
+              "short": 43552,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             }
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-18T16:40:43Z"
+          "fetched_at": "2026-12-24T17:37:44Z"
         }
       }
     },
@@ -2709,179 +2453,115 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "XAUUSD mantiene edge real con COT institucional fuertemente alcista y VIX normalizado, pero el DXY en 125 y la curva plana exigen vigilancia activa sobre los niveles de ATR y posibles pausas ante datos macro residuales de la semana.",
+        "resumen": "XAUUSD mantiene edge real con COT institucional alcista y VIX en calma, pero el DXY en 125.88 y yields elevados generan presion bajista sobre el oro; semana navideña con liquidez reducida exige cautela operativa.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "DXY en 125: presion maxima contra XAUUSD",
-            "desc": "El DXY cotiza en 125.16, nivel historicamente elevado que actua como viento en contra estructural para el oro. El motor ATR Momentum puede generar senales largas en XAUUSD que choquen con la fortaleza del USD. Verifica que el filtro D1 ADX este confirmando tendencia alcista en oro antes de ejecutar cualquier entrada larga; si ADX < 25 en D1, suspende entradas nuevas hasta que el DXY muestre retroceso sostenido por debajo de 124.",
+            "title": "Liquidez reducida: semana navideña activa",
+            "desc": "Hoy 24-dic y el 25-dic son sesiones con liquidez extremadamente reducida. Los spreads en XAUUSD pueden ampliarse 3-5x respecto a la media, lo que invalida los calculos de ATR del motor personalizado y puede generar entradas con slippage severo. Accion inmediata: pausar el bot hasta el 26-dic o restringir el tamano de posicion al 25% del lote habitual hasta confirmar spreads normales.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "Curva de rendimientos plana: regimen de incertidumbre macro",
-            "desc": "El spread T10Y-T2Y es de solo 0.18 puntos (curva plana). Este regimen historicamente aumenta la volatilidad episodica en activos de riesgo y en el oro, lo que puede generar whipsaws en el timeframe M15 del bot. Reduce el tamano de posicion en XAUUSD un 20% respecto al calculo estandar de ATR hasta que el spread supere 0.30, para compensar el mayor riesgo de falsa ruptura Donchian en H4.",
+            "title": "DXY en 125.88: presion estructural sobre XAUUSD",
+            "desc": "El Indice del Dolar en 125.88 se encuentra en niveles historicamente altos. Un DXY fuerte comprime el precio del oro en terminos nominales y puede generar senales de momentum falsas en el filtro D1 ADX del bot. Combinado con T10Y al 5.02% (costo de oportunidad alto para activos sin rendimiento), el sesgo estructural es adverso para posiciones largas prolongadas en XAUUSD. Accion: ajustar el ADX minimo requerido a 30+ para filtrar senales debiles y no operar breakouts Donchian H4 que no esten confirmados por cierre de vela.",
             "horizonte": "semana"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "Retail Sales USD hoy: pausa obligatoria M15",
-            "desc": "Core Retail Sales m/m (USD) y Retail Sales m/m se publicaron el 16-dic con lecturas por debajo del consenso anterior (-0.1% y 0.0% respectivamente). Aunque ya publicados, el impacto en el flujo de ordenes puede persistir intradiario. Para cualquier sesion abierta o posicion residual en XAUUSD: mantener stops ajustados al ATR(14) del M15 actual y no abrir entradas nuevas durante las primeras 2 horas de sesion de Nueva York hoy (16:30-18:30 UTC) si la expansion ATR en M15 supera 1.5x su media de 14 periodos.",
-            "horizonte": "now"
+            "title": "Curva de rendimientos plana: regimen de incertidumbre macro",
+            "desc": "El spread T10Y-T2Y de solo 0.17 puntos indica curva casi plana, regimen asociado a ralentizacion economica o incertidumbre prolongada. Este entorno historizamente genera rangos laterales en XAUUSD con volatilidad intermitente, lo que puede activar el filtro ATR expansion M15 de forma erratica y producir operaciones que no sostienen tendencia. Accion: aumentar el multiplicador ATR de entrada en al menos un 15% para evitar breakouts falsos en estos rangos.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-04",
             "tipo": "oportunidad",
-            "title": "COT XAU: institucionales fuertemente alcistas",
-            "desc": "El posicionamiento neto no-comercial en XAU es +166,405 contratos (long 211,940 vs short 45,535), el sesgo institucional mas claro de todos los activos monitoreados. Este dato es un confirmador de tendencia de alto peso para la capa D1 ADX del bot. Mientras el COT XAU se mantenga neto positivo y el ADX D1 este por encima de 25, prioriza entradas largas en XAUUSD sobre cualquier senal corta que genere el canal Donchian H4. No operes cortos contra este flujo institucional.",
-            "horizonte": "semana"
+            "title": "COT XAU: posicionamiento institucional fuertemente alcista",
+            "desc": "El reporte CFTC del 21-dic muestra net long de 169,492 contratos en oro (longs 213,044 vs shorts 43,552), sesgo marcadamente alcista. Este posicionamiento institucional es consistente con el edge OOS identificado en XAUUSD (PF 1.86). Cuando el bot retome operaciones post-navidad, priorizar senales largas sobre cortas y mantener targets amplios. La confluencia COT alcista mas ADX D1 fuerte es la condicion de mayor probabilidad historica para esta estrategia.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "VIX en 18.15: regimen favorable para tendencia",
-            "desc": "El VIX bajo desde 20.38 a 18.15 (-2.23), confirmando transicion a regimen normal. Este nivel es optimo para estrategias de seguimiento de tendencia como la del bot: volatilidad suficiente para generar expansion ATR real en M15, sin el ruido extremo que destruye senales en regimenes de VIX > 25. Mantener parametros de ATR sin ajuste defensivo adicional. Si el VIX cierra por debajo de 16, considera aumentar el tamano de posicion un 10% dentro de los limites de riesgo definidos.",
-            "horizonte": "now"
+            "title": "VIX en 14.94: regimen de calma favorece tendencias",
+            "desc": "El VIX bajo a 14.94 desde 15.68, confirmando regimen de calma. Estrategias de seguimiento de tendencia multi-timeframe como esta funcionan mejor en regimenes de baja volatilidad implicita porque los mercados mantienen direccionalidad sin reversiones bruscas. Una vez que la liquidez navideña se normalice el 26-dic, este entorno es estructuralmente favorable para que el filtro ADX+Donchian genere senales de calidad en XAUUSD. Accion: reactivar el bot el 26-dic en la apertura de Londres (08:00 UTC) si los spreads estan por debajo de 25 puntos.",
+            "horizonte": "48h"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "5 instrumentos no-XAUUSD: bot debe operar solo oro",
-            "desc": "Los resultados OOS del backtest confirman destruccion total o rendimiento negativo para los 5 instrumentos distintos de XAUUSD. Con el DXY en maximos, COT bearish en EUR (-114,868) y GBP (-20,847), y JPY con sesgo alcista pero sin edge demostrado en OOS, no existe justificacion cuantitativa para habilitar esos instrumentos. Verifica que la configuracion de produccion del bot tenga desactivados EURUSD, GBPUSD, USDJPY y cualquier otro instrumento fuera de XAUUSD. Revisa el codigo Python para confirmar que el filtro de instrumento no tiene condicion de bypass accidental.",
-            "horizonte": "now"
+            "title": "Core PCE y GDP USD ya publicados: sin evento pendiente",
+            "desc": "Los datos de alto impacto de esta semana (Core PCE 0.2%, GDP final 4.3%) ya se publicaron el 23-dic y estuvieron en linea con el consenso. No hay eventos USD de alto impacto pendientes hasta la proxima semana, lo que reduce el riesgo de gap por noticias. El discurso del Gobernador Ueda del BOJ no afecta directamente XAUUSD. El proximo riesgo de calendario relevante sera el primer NFP e ISM de enero 2027; programar revision de parametros del bot para esa semana.",
+            "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-18T16:40:43Z",
+        "last_updated": "2026-12-24T17:37:44Z",
         "macro_snapshot": {
           "vix": {
-            "value": 18.15,
-            "prev": 20.38,
-            "change": -2.23,
-            "regime": "normal"
+            "value": 14.94,
+            "prev": 15.68,
+            "change": -0.74,
+            "regime": "calm"
           },
           "fear_greed_crypto": {
-            "value": 10,
+            "value": 13,
             "label": "Extreme Fear",
-            "prev": 8
+            "prev": 10
           },
           "fear_greed_equities": null,
           "high_impact_events": [
             {
-              "event": "CPI m/m",
+              "event": "GDP m/m",
               "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.4%",
-              "previous": "0.2%"
+              "forecast": "0.2%",
+              "previous": "-0.3%"
             },
             {
-              "event": "Median CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "2.1%",
-              "previous": "2.0%"
-            },
-            {
-              "event": "Trimmed CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "1.9%",
-              "previous": "1.8%"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "time": "",
-              "forecast": "4.6%",
-              "previous": "4.6%"
-            },
-            {
-              "event": "Core PPI m/m",
+              "event": "Core PCE Price Index m/m",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
               "forecast": "0.2%",
               "previous": "0.3%"
             },
             {
-              "event": "PPI m/m",
+              "event": "Final GDP q/q",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.3%"
+              "forecast": "4.3%",
+              "previous": "4.3%"
             },
             {
-              "event": "CPI y/y",
-              "currency": "GBP",
-              "date": "2026-12-16T02:00:00-05:00",
+              "event": "BOJ Gov Ueda Speaks",
+              "currency": "JPY",
+              "date": "2026-12-23T22:44:00-05:00",
               "time": "",
-              "forecast": "3.7%",
-              "previous": "3.6%"
-            },
-            {
-              "event": "Core Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.6%"
-            },
-            {
-              "event": "Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "0.0%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "GDP q/q",
-              "currency": "NZD",
-              "date": "2026-12-16T16:45:00-05:00",
-              "time": "",
-              "forecast": "0.5%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "Employment Change",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "21.5K",
-              "previous": "-43.5K"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "4.9%",
-              "previous": "4.9%"
+              "forecast": "",
+              "previous": ""
             }
           ],
           "fred": {
             "dxy": {
-              "value": 125.16,
-              "date": "2026-12-11"
+              "value": 125.88,
+              "date": "2026-12-18"
             },
             "t10y": {
-              "value": 4.9,
-              "date": "2026-12-16"
+              "value": 5.02,
+              "date": "2026-12-22"
             },
             "t2y": {
-              "value": 4.71,
-              "date": "2026-12-16"
+              "value": 4.85,
+              "date": "2026-12-22"
             },
             "yield_spread": {
-              "value": 0.18,
-              "date": "2026-12-17"
+              "value": 0.17,
+              "date": "2026-12-23"
             },
             "curve_regime": "flat"
           },
@@ -2898,11 +2578,11 @@
           "ecb": null,
           "cot": {
             "EUR": {
-              "net": -114868,
-              "long": 192126,
-              "short": 306994,
+              "net": -125342,
+              "long": 180505,
+              "short": 305847,
               "bias": "bearish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "GBP": {
               "net": -20847,
@@ -2912,23 +2592,23 @@
               "date": "2022-02-01"
             },
             "JPY": {
-              "net": 14330,
-              "long": 163986,
-              "short": 149656,
+              "net": 18608,
+              "long": 166533,
+              "short": 147925,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "XAU": {
-              "net": 166405,
-              "long": 211940,
-              "short": 45535,
+              "net": 169492,
+              "long": 213044,
+              "short": 43552,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             }
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-18T16:40:43Z"
+          "fetched_at": "2026-12-24T17:37:44Z"
         }
       }
     },
@@ -3261,179 +2941,115 @@
       "rereview_requested": false,
       "rereview_notes": "",
       "m5": {
-        "resumen": "Volatilidad en descenso favorece señales OBV+MACD, pero el DXY en máximos históricos (125.16), el cripto en Miedo Extremo y eventos macro ya ejecutados esta semana exigen filtros estrictos en pares USD y en BTC.",
+        "resumen": "Mercado en calma relativa (VIX 14.94) con sesgo cripto en panico extremo, DXY en maximos historicos y curva de rendimientos plana, lo que favorece senales selectivas en metales y pares JPY pero exige cautela en cripto e indices.",
         "cards": [
           {
             "id": "M5-01",
             "tipo": "alerta",
-            "title": "DXY en 125.16: riesgo de contratendencia en pares USD",
-            "desc": "El índice del dólar cotiza en niveles históricamente extremos (125.16). Las divergencias OBV+MACD alcistas en pares como EURUSD, GBPUSD o USDJPY que vayan en contra del dólar tienen alta probabilidad de ser falsas señales en M5. Acción inmediata: elevar el umbral de ADX mínimo en M15 a 25 para estos instrumentos y reducir el tamaño de lote al 50 pct hasta que el DXY muestre reversión confirmada en H1.",
+            "title": "Cripto en Panico Extremo: Reducir Exposicion BTC",
+            "desc": "El indice Fear and Greed cripto marca 13 (Panico Extremo), subiendo desde 10. Con funding rate de Binance no disponible, no hay confirmacion de capitulacion tecnica. Para los instrumentos cripto del bot, reducir tamano de posicion al 50% o desactivar entradas largas hasta que el indice supere 25. Las divergencias OBV+MACD en M5 en entorno de panico extremo generan senales falsas con alta frecuencia. Revisar manualmente cualquier senal de compra antes de ejecutar.",
             "horizonte": "now"
           },
           {
             "id": "M5-02",
             "tipo": "alerta",
-            "title": "Cripto en Miedo Extremo: pausar señales largas BTC",
-            "desc": "El índice Miedo y Codicia cripto marca 10 (Miedo Extremo), subiendo ligeramente desde 8. Sin datos de funding rate ni open interest de Binance disponibles, no se puede confirmar si hay capitulacion de cortos. En este contexto el bot NO debe ejecutar senales largas en instrumentos cripto basadas unicamente en divergencia M5. Permitir solo senales cortas o mantener cripto en lista de exclusion hasta que el indice supere 25.",
+            "title": "DXY en 125.88: Pares Forex bajo Presion Extrema",
+            "desc": "El DXY se encuentra en niveles historicamente elevados (125.88 al 18-dic). Un dolar tan fuerte distorsiona los rangos normales de pares como EURUSD y GBPUSD, reduciendo la efectividad de las divergencias OBV+MACD calibradas en condiciones normales. Verificar que los parametros ADX en M15 esten ajustados a rangos de volatilidad actuales. Evitar entradas largas en EUR y GBP contra USD hasta que el DXY muestre senal de agotamiento. El COT confirma posicionamiento neto bajista en EUR (-125.342) y GBP (-20.847).",
             "horizonte": "now"
           },
           {
             "id": "M5-03",
             "tipo": "alerta",
-            "title": "CPI GBP (3.7 pct) y Retail Sales USD ya publicados: revisar posiciones",
-            "desc": "Esta semana ya se publicaron CPI GBP (3.7 pct vs 3.6 pct previo), Retail Sales USD (plano), Core Retail Sales (-0.1 pct) y datos de empleo AUD. Estos movimientos post-dato pueden haber dejado gaps o trampas de volatilidad en M5 en GBPUSD, indices US y AUDUSD. Revisar el historial de senales ejecutadas desde el lunes y cerrar manualmente cualquier posicion que no haya alcanzado su TP y que provenga de un patron formado justo durante la publicacion.",
-            "horizonte": "now"
+            "title": "T10Y al 5.02%: Riesgo en Indices US",
+            "desc": "El bono a 10 anos de EE.UU. esta en 5.02% con curva plana (spread 0.17%). A estos niveles los indices US (US30, NAS100, SPX si el bot los opera) enfrentan presion de valoracion. El regimen de curva plana historicamente precede compresion de multiples en renta variable. Reducir confianza en senales largas en indices americanos. Priorizar senales cortas si el ADX H1 confirma tendencia bajista. Monitorear cierres diarios por debajo de soportes clave.",
+            "horizonte": "24h"
           },
           {
             "id": "M5-04",
             "tipo": "oportunidad",
-            "title": "CFTC: XAU con net long 166 405 contratos",
-            "desc": "El posicionamiento institucional en oro es fuertemente alcista (net +166 405, long 211 940 vs short 45 535). El sesgo H1 esta alineado con los especulativos. Las divergencias alcistas OBV+MACD en M5 con ADX M15 confirmado en XAUUSD tienen respaldo institucional. Priorizar senales largas en oro frente a otros instrumentos y considerar aumentar el multiplicador de lote en un 20 pct solo para XAUUSD mientras el net COT se mantenga sobre 150 000.",
-            "horizonte": "48h"
+            "title": "JPY COT Alcista: Oportunidad en Pares JPY",
+            "desc": "El posicionamiento especulativo neto en JPY es alcista (+18.608 contratos, datos al 21-dic), lo que indica flujo institucional a favor del yen. Para pares como USDJPY, buscar divergencias OBV+MACD bajistas en M5 con filtro ADX en M15 que confirmen momentum descendente. El sesgo de tendencia H1 bajista en USDJPY seria la configuracion ideal. Esta es la alineacion COT mas clara de la semana para el bot. Tamano de posicion normal o ligeramente incrementado si las tres temporalidades alinean.",
+            "horizonte": "24h"
           },
           {
             "id": "M5-05",
             "tipo": "oportunidad",
-            "title": "VIX en 18.15: regimen normal favorece la estrategia",
-            "desc": "El VIX bajo desde 20.38 a 18.15, entrando en regimen normal. Para una estrategia de divergencia OBV+MACD en M5 esto es positivo: las senales tienen mayor fiabilidad porque la volatilidad no distorsiona los volumenes ni genera whipsaws extremos. Mantener el bot activo en indices (US30, NAS100, GER40, SPX) sin restricciones adicionales de volatilidad. Monitorear que el VIX no suba por encima de 22 durante la sesion; si lo hace, activar modo conservador automatico.",
-            "horizonte": "24h"
+            "title": "Oro con COT Institucional Fuertemente Alcista",
+            "desc": "El posicionamiento neto en XAU es +169.492 contratos (longs 213.044 vs shorts 43.552), el sesgo institucional mas fuerte del reporte COT actual. Con DXY elevado como unico viento en contra, cualquier debilidad del dolar seria un catalizador fuerte. Buscar divergencias OBV+MACD alcistas en M5 en XAU/USD con ADX M15 confirmando impulso. El sesgo H1 alcista en oro seria la senal de entrada de mayor calidad disponible esta semana. Priorizar este instrumento sobre cripto e indices.",
+            "horizonte": "semana"
           },
           {
             "id": "M5-06",
             "tipo": "neutral",
-            "title": "Curva de rendimientos plana: contexto macro sin tendencia",
-            "desc": "El spread T10Y-T2Y es de solo 0.18 puntos (curva plana), con T10Y en 4.9 pct y T2Y en 4.71 pct. Esto indica que el mercado de bonos no anticipa ni aceleracion ni recesion clara. Para el bot, el sesgo H1 en indices y pares USD puede ser errante o sin tendencia sostenida. El filtro ADX en H1 es critico en este entorno: evitar operar cuando ADX H1 sea menor a 20 en instrumentos correlacionados con tasas como NAS100 o USDJPY.",
+            "title": "VIX Calmo: Condiciones Neutras para la Estrategia",
+            "desc": "El VIX en 14.94 (bajando desde 15.68) indica regimen de calma. Para una estrategia de divergencias OBV+MACD en M5, esto es un entorno neutro: suficiente movimiento para generar senales pero sin la volatilidad que las potencia. El bot puede operar con parametros estandar. No se requieren ajustes de ATR ni filtros de volatilidad adicionales por este indicador. Con el contexto macro completo (DXY alto, tasas elevadas, panico cripto), la cautela debe venir de los otros factores y no del VIX.",
             "horizonte": "semana"
           }
         ],
-        "last_updated": "2026-12-18T16:40:43Z",
+        "last_updated": "2026-12-24T17:37:44Z",
         "macro_snapshot": {
           "vix": {
-            "value": 18.15,
-            "prev": 20.38,
-            "change": -2.23,
-            "regime": "normal"
+            "value": 14.94,
+            "prev": 15.68,
+            "change": -0.74,
+            "regime": "calm"
           },
           "fear_greed_crypto": {
-            "value": 10,
+            "value": 13,
             "label": "Extreme Fear",
-            "prev": 8
+            "prev": 10
           },
           "fear_greed_equities": null,
           "high_impact_events": [
             {
-              "event": "CPI m/m",
+              "event": "GDP m/m",
               "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.4%",
-              "previous": "0.2%"
+              "forecast": "0.2%",
+              "previous": "-0.3%"
             },
             {
-              "event": "Median CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "2.1%",
-              "previous": "2.0%"
-            },
-            {
-              "event": "Trimmed CPI y/y",
-              "currency": "CAD",
-              "date": "2026-12-14T08:30:00-05:00",
-              "time": "",
-              "forecast": "1.9%",
-              "previous": "1.8%"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "time": "",
-              "forecast": "4.6%",
-              "previous": "4.6%"
-            },
-            {
-              "event": "Core PPI m/m",
+              "event": "Core PCE Price Index m/m",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
               "forecast": "0.2%",
               "previous": "0.3%"
             },
             {
-              "event": "PPI m/m",
+              "event": "Final GDP q/q",
               "currency": "USD",
-              "date": "2026-12-15T08:30:00-05:00",
+              "date": "2026-12-23T08:30:00-05:00",
               "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.3%"
+              "forecast": "4.3%",
+              "previous": "4.3%"
             },
             {
-              "event": "CPI y/y",
-              "currency": "GBP",
-              "date": "2026-12-16T02:00:00-05:00",
+              "event": "BOJ Gov Ueda Speaks",
+              "currency": "JPY",
+              "date": "2026-12-23T22:44:00-05:00",
               "time": "",
-              "forecast": "3.7%",
-              "previous": "3.6%"
-            },
-            {
-              "event": "Core Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "-0.1%",
-              "previous": "0.6%"
-            },
-            {
-              "event": "Retail Sales m/m",
-              "currency": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "time": "",
-              "forecast": "0.0%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "GDP q/q",
-              "currency": "NZD",
-              "date": "2026-12-16T16:45:00-05:00",
-              "time": "",
-              "forecast": "0.5%",
-              "previous": "0.2%"
-            },
-            {
-              "event": "Employment Change",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "21.5K",
-              "previous": "-43.5K"
-            },
-            {
-              "event": "Unemployment Rate",
-              "currency": "AUD",
-              "date": "2026-12-16T19:30:00-05:00",
-              "time": "",
-              "forecast": "4.9%",
-              "previous": "4.9%"
+              "forecast": "",
+              "previous": ""
             }
           ],
           "fred": {
             "dxy": {
-              "value": 125.16,
-              "date": "2026-12-11"
+              "value": 125.88,
+              "date": "2026-12-18"
             },
             "t10y": {
-              "value": 4.9,
-              "date": "2026-12-16"
+              "value": 5.02,
+              "date": "2026-12-22"
             },
             "t2y": {
-              "value": 4.71,
-              "date": "2026-12-16"
+              "value": 4.85,
+              "date": "2026-12-22"
             },
             "yield_spread": {
-              "value": 0.18,
-              "date": "2026-12-17"
+              "value": 0.17,
+              "date": "2026-12-23"
             },
             "curve_regime": "flat"
           },
@@ -3450,11 +3066,11 @@
           "ecb": null,
           "cot": {
             "EUR": {
-              "net": -114868,
-              "long": 192126,
-              "short": 306994,
+              "net": -125342,
+              "long": 180505,
+              "short": 305847,
               "bias": "bearish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "GBP": {
               "net": -20847,
@@ -3464,23 +3080,23 @@
               "date": "2022-02-01"
             },
             "JPY": {
-              "net": 14330,
-              "long": 163986,
-              "short": 149656,
+              "net": 18608,
+              "long": 166533,
+              "short": 147925,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             },
             "XAU": {
-              "net": 166405,
-              "long": 211940,
-              "short": 45535,
+              "net": 169492,
+              "long": 213044,
+              "short": 43552,
               "bias": "bullish",
-              "date": "2026-12-14"
+              "date": "2026-12-21"
             }
           },
           "binance": null,
           "grok_sentiment": null,
-          "fetched_at": "2026-12-18T16:40:43Z"
+          "fetched_at": "2026-12-24T17:37:44Z"
         }
       }
     }
